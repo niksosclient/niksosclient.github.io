@@ -112,8 +112,10 @@
             part.bytes >= 50000000 || !/^[a-f0-9]{64}$/.test(part.sha256) ||
             typeof part.url !== "string") return { status: "bad_download" };
         let url; try { url = new URL(part.url); } catch (e) { return { status: "bad_download" }; }
+        let partName = ""; try { partName = decodeURIComponent(url.pathname.split("/").pop() || ""); } catch (e) { return { status: "bad_download" }; }
         if (url.protocol !== "https:" || url.origin !== origin || url.username || url.password ||
-            url.pathname !== `/storage/v1/object/sign/niksos-builds/${j.filename}.part${i + 1}`) {
+            !url.pathname.startsWith("/storage/v1/object/sign/niksos-builds/") ||
+            !new RegExp(`^Niksos-Launcher-Setup(?:-\\d+\\.\\d+\\.\\d+)?\\.exe\\.part${i + 1}$`).test(partName)) {
           return { status: "bad_download" };
         }
         urls.push(url.href); total += part.bytes;
