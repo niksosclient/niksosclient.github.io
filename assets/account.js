@@ -212,7 +212,11 @@
     busy($("dlBtn"), true); msg($("dlMsg"), "Готовим файл…");
     try {
       const r = await NiksosApi.download(session.name, session.hash,
-        (part, total) => msg($("dlMsg"), `Загружаем установщик: часть ${part} из ${total}… Не закрывай страницу.`));
+        (loaded, total) => {
+          const pct = total ? Math.min(100, Math.floor(loaded / total * 100)) : 0;
+          const mb = (loaded / 1048576).toFixed(1).replace(".", ","), all = (total / 1048576).toFixed(1).replace(".", ",");
+          msg($("dlMsg"), `Загружаем установщик: ${pct}% (${mb} из ${all} МБ)… Не закрывай страницу.`);
+        });
       if (r.status === "ok" && r.blob) {
         const url = URL.createObjectURL(r.blob), a = document.createElement("a");
         a.href = url; a.download = r.filename; document.body.appendChild(a); a.click(); a.remove();

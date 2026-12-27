@@ -121,23 +121,65 @@
         urls.push(url.href); total += part.bytes;
       }
       if (total !== j.bytes) return { status: "bad_download" };
-      const chunks = [];
-      for (let i = 0; i < j.parts.length; i++) {
-        onProgress(i + 1, j.parts.length);
+      // Все 4 части качаются параллельно (4 соединения), прогресс — в байтах.
+      const ctrl = new AbortController();
+      let loaded = 0, lastTick = 0;
+      const tick = (force) => {
+        const now = Date.now();
+        if (!force && now - lastTick < 150) return;
+        lastTick = now;
+        try { onProgress(Math.min(loaded, total), total); } catch (e) {}
+      };
+      const readPart = async (i) => {
+        const part = j.parts[i];
+        const fail = (status) => { throw Object.assign(new Error(status), { partStatus: status }); };
         let response;
         try {
+          const signal = typeof AbortSignal.any === "function"
+            ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(600000)])
+            : ctrl.signal;
           response = await fetch(urls[i], { credentials: "omit", cache: "no-store",
-            referrerPolicy: "no-referrer", redirect: "error", signal: AbortSignal.timeout(300000) });
-        } catch (e) { return { status: "download_error" }; }
-        if (!response.ok) return { status: "no_file" };
-        const blob = await response.blob();
-        if (blob.size !== j.parts[i].bytes) return { status: "integrity" };
+            referrerPolicy: "no-referrer", redirect: "error", signal });
+        } catch (e) { fail("download_error"); }
+        if (!response.ok) fail("no_file");
+        let blob;
+        try {
+          if (response.body && response.body.getReader) {
+            const reader = response.body.getReader(), chunks = [];
+            let size = 0;
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              if (!value || !value.length) continue;
+              chunks.push(value); size += value.length; loaded += value.length;
+              if (size > part.bytes) fail("integrity");
+              tick(false);
+            }
+            blob = new Blob(chunks);
+          } else {
+            blob = await response.blob();
+            loaded += blob.size; tick(false);
+          }
+        } catch (e) {
+          if (e && e.partStatus) throw e;
+          fail("download_error");
+        }
+        if (blob.size !== part.bytes) fail("integrity");
         const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
         const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
-        if (hex !== j.parts[i].sha256) return { status: "integrity" };
-        chunks.push(blob);
+        if (hex !== part.sha256) fail("integrity");
+        return blob;
+      };
+      tick(true);
+      let blobs;
+      try {
+        blobs = await Promise.all(j.parts.map((_, i) => readPart(i)));
+      } catch (e) {
+        ctrl.abort();
+        return { status: (e && e.partStatus) || "download_error" };
       }
-      const blob = new Blob(chunks, { type: "application/vnd.microsoft.portable-executable" });
+      tick(true);
+      const blob = new Blob(blobs, { type: "application/vnd.microsoft.portable-executable" });
       if (blob.size !== j.bytes) return { status: "integrity" };
       return { status: "ok", blob, filename: j.filename };
     },
