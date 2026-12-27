@@ -22,12 +22,14 @@ html[data-theme="dark"] body {
     linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0/32px 32px,
     #0a0a0a;
   background-attachment: fixed;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 html:not([data-theme="dark"]) body { background: var(--bg); }
 .topbar {
   height: 60px;
-  padding: 0 max(16px, calc((100% - 1040px) / 2));
-  gap: 24px;
+  padding: 0 max(24px, calc((100% - 992px) / 2));
+  gap: 26px;
   background: rgba(10,10,10,.72);
   border-bottom: 1px solid rgba(255,255,255,.08);
   backdrop-filter: blur(14px);
@@ -37,14 +39,15 @@ html:not([data-theme="dark"]) .topbar {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   border-color: var(--line);
 }
-.brand { gap: 9px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.brand { gap: 10px; font-size: 18px; font-weight: 700; letter-spacing: .02em; }
 .brand img { width: 24px; height: 24px; }
 .brand span { font-weight: 400; }
-.tl { gap: 22px; }
-.tl a { font-size: 14px; font-weight: 500; transition: color .15s ease; }
+.tl { gap: 22px; margin-left: 0; margin-right: auto; }
+.tl a { font-size: 14px; font-weight: 500; transition: color .15s ease; white-space: nowrap; }
 html[data-theme="dark"] .tl a { color: #a3a3a3; }
 .tl a:hover { color: var(--fg); }
-.iconbtn { border-radius: 12px; }
+.iconbtn { border-radius: 12px; flex: none; }
+.btn.topbar-cab { flex: none; height: 36px; min-height: 36px; padding: 0 16px; white-space: nowrap; letter-spacing: -.01em; }
 .card, .stats {
   border: 1px solid var(--line);
   box-shadow: none;
@@ -67,11 +70,17 @@ input, select { border-radius: 10px; }
 input:focus, select:focus { border-color: var(--acc); }
 .vhead h1 { letter-spacing: -.035em; }
 @media (max-width: 900px) {
-  .topbar { padding: 0 20px; }
+  .topbar { padding: 0 12px; gap: 12px; }
+  .tl { display: flex; gap: 10px; }
+  .brand { gap: 8px; }
   .side .nv { min-height: 44px; }
 }
-@media (max-width: 560px) {
+@media (max-width: 760px) {
   .topbar { padding: 0 16px; gap: 12px; }
+  .tl { display: none; }
+  .brand { margin-right: auto; }
+}
+@media (max-width: 560px) {
   .brand { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
