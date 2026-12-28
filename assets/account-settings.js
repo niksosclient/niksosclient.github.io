@@ -110,4 +110,53 @@
   } catch (_) {
     discordLink.hidden = true;
   }
+
+  // ── Тема оформления (localStorage niksos_theme + data-theme на html) ──
+  const themeState = document.getElementById("settingsThemeState");
+  const themeToggle = document.getElementById("settingsThemeToggle");
+  function renderTheme() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    if (themeState) themeState.textContent = dark ? "Тёмная" : "Светлая";
+  }
+  if (themeToggle) themeToggle.addEventListener("click", () => {
+    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("niksos_theme", t); } catch (_) {}
+    renderTheme();
+  });
+  renderTheme();
+  document.addEventListener("niksos:view", renderTheme);
+
+  // ── Выход из аккаунта (та же кнопка #logout, что и в сайдбаре) ──
+  const logoutBtn = document.getElementById("settingsLogout");
+  if (logoutBtn) logoutBtn.addEventListener("click", () => {
+    const b = document.getElementById("logout");
+    if (b) b.click();
+    const st = document.getElementById("settingsSessionState");
+    if (st) st.textContent = "Сессия завершена";
+  });
+
+  // ── Публичный профиль и статус сессии после входа ──
+  function renderSession() {
+    const who = document.getElementById("who");
+    const name = who ? who.textContent.trim() : "";
+    const link = document.getElementById("settingsProfileLink");
+    const state = document.getElementById("settingsProfileState");
+    const text = document.getElementById("settingsProfileText");
+    const sess = document.getElementById("settingsSessionState");
+    const logged = !!name;
+    if (sess) sess.textContent = logged ? "Сессия активна" : "Нет активной сессии";
+    if (!link) return;
+    if (logged) {
+      link.href = "u.html?u=" + encodeURIComponent(name);
+      if (state) { state.textContent = "Доступен"; state.classList.remove("is-muted"); }
+      if (text) text.textContent = "Твоя публичная страница: u.html?u=" + name;
+    } else {
+      link.href = "u.html";
+      if (state) { state.textContent = "Нужен вход"; state.classList.add("is-muted"); }
+      if (text) text.textContent = "Войди в кабинет, и здесь появится ссылка на публичный профиль.";
+    }
+  }
+  window.addEventListener("niksos:account-ready", renderSession);
+  renderSession();
 })();
