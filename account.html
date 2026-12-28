@@ -1,326 +1,309 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кабинет — Niksos Client</title>
 <link rel="icon" href="assets/favicon.png?v=20">
-<style>
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/inter-cyr-400.ttf?v=13) format("truetype");unicode-range:U+0400-045F,U+2116}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/inter-cyr-600.ttf?v=13) format("truetype");unicode-range:U+0400-045F,U+2116}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/inter-400.ttf?v=13) format("truetype")}
-@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/inter-600.ttf?v=13) format("truetype")}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{color:#f5f5f5;font:15px/1.55 Inter,system-ui,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(70% 45% at 50% -5%,rgba(255,255,255,.07),transparent 70%),
-             linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,
-             linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,#0a0a0a;
-  background-attachment:fixed}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-input{font:inherit;color:inherit}
-::selection{background:#fff;color:#000}
-.hide{display:none!important}
-/* шапка как на главной */
-.top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
-.top .in{max-width:1240px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:26px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.02em}
-.brand img{width:24px;height:24px;display:block}
-.top nav{display:flex;gap:22px;margin-right:auto}
-.top nav a{font-size:14px;color:#a3a3a3;font-weight:500;transition:color .15s}
-.top nav a:hover{color:#fff}
-.top .mc{min-height:36px;font-size:14px;padding:0 16px}
-/* кнопки как на главной */
-.mc,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f5f5f5;font-weight:600;font-size:15px;min-height:44px;padding:0 22px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.mc:hover,.btn:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
-.btn.p,.mc.p{background:#f5f5f5;color:#0a0a0a;border-color:#f5f5f5}
-.btn.p:hover,.mc.p:hover{background:#fff;color:#000;box-shadow:0 10px 30px -12px rgba(255,255,255,.45)}
-.btn.sm{min-height:36px;font-size:13.5px;padding:0 16px}
-.btn:disabled{opacity:.5;cursor:default;transform:none}
-.ico{width:15px;height:15px;object-fit:contain;vertical-align:-2.5px;opacity:.8;display:inline-block}
-/* каркас */
-.shell{display:flex;min-height:100vh;max-width:1400px;margin:0 auto;padding:0 0 60px}
-.side{width:240px;flex:0 0 240px;padding:22px 14px 30px;position:sticky;top:60px;align-self:flex-start;max-height:calc(100vh - 60px);overflow-y:auto;scrollbar-width:thin}
-.grp{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6e6e6e;padding:16px 12px 6px}
-.side nav{display:flex;flex-direction:column;gap:2px}
-.side nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:#a3a3a3;font-size:14px;font-weight:500;transition:background .15s,color .15s}
-.side nav a:hover{background:rgba(255,255,255,.06);color:#fff}
-.side nav a.on{background:#f5f5f5;color:#0a0a0a;font-weight:600}
-.side nav a .ic{width:16px;height:16px;flex:0 0 16px;object-fit:contain;opacity:.55}
-.side nav a:hover .ic{opacity:.9}
-.side nav a.on .ic{opacity:1;filter:brightness(0)}
-.side nav a .tag{margin-left:auto;font-size:10px;font-weight:600;color:#0a0a0a;background:#f5f5f5;padding:1px 7px;border-radius:999px}
-.main{flex:1;min-width:0;padding:14px 34px 0;border-left:1px solid rgba(255,255,255,.06)}
-.topbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:18px}
-.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#e6e6e6}
-.chip b{color:#fff}
-.ava{width:32px;height:32px;border-radius:50%;background:#161616;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-weight:600;font-size:13px;cursor:pointer;color:#fff}
-.content{max-width:1060px}
-h1{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
-h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:30px 0 14px}
-.muted{color:#a3a3a3}
-.dim{color:#6e6e6e}
-.card{background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;transition:border-color .2s}
-.card:hover{border-color:rgba(255,255,255,.16)}
-/* баннер (ч/б, как главная) */
-.banner{display:flex;align-items:center;gap:18px;background:#f5f5f5;color:#0a0a0a;border-radius:16px;padding:22px 24px;margin-bottom:16px;position:relative;overflow:hidden}
-.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(10,10,10,.05) 1px,transparent 1px) 0 0/24px 24px;pointer-events:none}
-.banner .chip{background:#0a0a0a;color:#fff;border-color:#0a0a0a;font-size:11px;padding:3px 10px;margin-bottom:10px}
-.banner h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:3px}
-.banner p{font-size:13.5px;color:#404040}
-.banner .acts{margin-left:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
-.banner .link{font-size:13px;font-weight:600;color:#404040}
-.banner .btn{background:#0a0a0a;color:#fff;border-color:#0a0a0a;min-height:38px;font-size:13px;padding:0 16px}
-.banner .btn:hover{background:#000;transform:none}
-/* промо (рулетка) */
-.promo{display:flex;align-items:center;gap:20px;background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px 24px;margin-bottom:26px}
-.promo .small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8f8f8f;margin-bottom:8px}
-.promo h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
-.promo p{color:#a3a3a3;max-width:440px;font-size:13.5px;margin-bottom:14px}
-.promo .art{margin-left:auto;padding-right:10px}
-.promo .art img{width:84px;height:84px;object-fit:contain;opacity:.85}
-/* строки аккаунта */
-.rows{background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
-.row{display:flex;align-items:center;gap:14px;padding:15px 20px;border-top:1px solid rgba(255,255,255,.06)}
-.row:first-child{border-top:0}
-.row .ric{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#161616;border:1px solid rgba(255,255,255,.09);display:grid;place-items:center}
-.row .ric img{width:17px;height:17px;object-fit:contain;opacity:.9}
-.row .tx{flex:1;min-width:0}
-.row .tx b{display:block;font-size:14.5px;font-weight:600}
-.row .tx span{font-size:12.5px;color:#a3a3a3}
-.row .right{display:flex;align-items:center;gap:10px}
-/* карточки */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-.item{background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
-.item:hover{border-color:rgba(255,255,255,.22)}
-.item .pic{height:128px;display:grid;place-items:center;position:relative;background:#0d0d0d;border-bottom:1px solid rgba(255,255,255,.06)}
-.item .pic .emblem{width:52px;height:52px;object-fit:contain;opacity:.92}
-.item .pic .new{position:absolute;left:10px;top:10px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#f5f5f5;color:#0a0a0a}
-.item .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.item .body b{font-size:13.5px}
-.item .meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#a3a3a3}
-.item .meta .price{color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:5px}
-.item .meta .price img{width:13px;height:13px;opacity:.9}
-.item .meta .rar{font-weight:600;color:#d0d0d0}
-.item .btn{width:100%}
-/* прочее */
-.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
-.kv{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.07)}
-.kv:last-child{border-bottom:0}
-.kv span{color:#a3a3a3}
-.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;border-radius:4px;background:#f5f5f5}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.field label{font-size:12.5px;color:#a3a3a3}
-.field input{background:#0d0d0d;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;color:#f5f5f5;outline:none}
-.field input:focus{border-color:rgba(255,255,255,.4)}
-.msg{font-size:12.5px;min-height:18px;margin-top:8px;color:#a3a3a3}
-.msg.ok{color:#fff}.msg.err{color:#ff8a8a}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.pcard{display:flex;gap:12px;align-items:center;padding:12px 14px;background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
-.pcard:hover{border-color:rgba(255,255,255,.22)}
-.pcard .ava{width:38px;height:38px}
-/* авторизация */
-.auth-wrap{max-width:400px;margin:56px auto}
-.auth-wrap .card{padding:28px}
-.auth-wrap h1{font-size:26px;margin-bottom:18px}
-.auth-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-weight:700;font-size:18px}
-.auth-brand img{width:28px;height:28px}
-/* боковая карточка */
-.sidecard{background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.sidecard .em{width:44px;height:44px;object-fit:contain;opacity:.9}
-.sidecard h4{font-size:17px;font-weight:700;letter-spacing:-.01em}
-.sidecard p{font-size:13px;color:#a3a3a3}
-.sidecard .btn{width:100%}
-footer.ft{max-width:1400px;margin:0 auto;padding:26px 34px 30px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;color:#6e6e6e;font-size:13px}
-footer.ft a:hover{color:#fff}
-@media(max-width:900px){.side{display:none}.main{padding:14px 18px}.two{grid-template-columns:1fr}.banner{flex-wrap:wrap}.banner .acts{margin-left:0}.top nav{display:none}}
-</style>
+<link rel="stylesheet" href="assets/cabinet.css?v=1">
+<link rel="stylesheet" href="assets/checkout.css?v=30github">
+<link rel="stylesheet" href="assets/account-brand.css?v=2">
+<link rel="stylesheet" href="assets/account-settings.css?v=1">
+<script>try{const t=localStorage.getItem("niksos_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="top">
-  <div class="in">
-    <a class="brand" href="index.html"><img src="assets/logo-white.svg?v=20" alt="">Niksos</a>
-    <nav>
-      <a href="index.html#features">Функции</a>
-      <a href="index.html#pricing">Цены</a>
-      <a href="index.html#install">Установка</a>
-      <a href="friends.html">Друзья</a>
-      <a href="media.html">Медиа</a>
-      <a href="leaderboard.html">Топ</a>
-      <a href="changelog.html">Обновления</a>
-    </nav>
-    <a class="mc p" href="index.html">На главную</a>
-  </div>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="lg-w" src="assets/logo-white.svg?v=20" alt=""><img class="lg-b" src="assets/logo-black.svg?v=20" alt=""><b>Niksos</b></a>
+  <nav class="tl" aria-label="Меню сайта">
+    <a href="index.html#features">Функции</a>
+    <a href="index.html#pricing">Цены</a>
+    <a href="index.html#install">Установка</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="friends.html">Друзья</a>
+    <a href="media.html">Медиа</a>
+    <a href="leaderboard.html">Топ</a>
+    <a href="changelog.html">Обновления</a>
+  </nav>
+  <button class="iconbtn" id="themeBtn" type="button" aria-label="Сменить тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></button>
+  <a class="btn topbar-cab" href="account.html" aria-current="page">Кабинет</a>
 </header>
-<div class="shell" id="shell" style="display:none">
+
+<!-- Вход / регистрация -->
+<section class="auth card" id="auth" aria-labelledby="auth-title">
+  <img class="auth-logo lg-w" src="assets/logo-white.svg?v=20" alt=""><img class="auth-logo lg-b" src="assets/logo-black.svg?v=20" alt="">
+  <h1 id="auth-title">Кабинет</h1>
+  <p class="sub">Войди своим cloud-профилем Niksos — тем же ником и паролем, что в облаке клиента.</p>
+  <div class="seg" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="login">Вход</button>
+    <button role="tab" aria-selected="false" data-tab="register">Регистрация</button>
+  </div>
+  <form id="authForm" novalidate>
+    <div class="field"><label for="name">Ник</label>
+      <input id="name" autocomplete="username" maxlength="16" placeholder="Латиница, цифры, _" required></div>
+    <div class="field"><label for="pass">Пароль</label>
+      <input id="pass" type="password" autocomplete="current-password" required></div>
+    <div class="field" id="pass2wrap" hidden><label for="pass2">Повтори пароль</label>
+      <input id="pass2" type="password" autocomplete="new-password"></div>
+    <button class="btn primary full" id="authBtn" type="submit"><span class="spin"></span><span class="t">Войти</span></button>
+    <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+  </form>
+  <p class="hint">Пароль не уходит на сервер — в браузере считается защищённый хэш, как в клиенте.</p>
+</section>
+
+<!-- Личный кабинет -->
+<section class="dash" id="dash" aria-labelledby="dash-title">
+ <div class="cab">
   <aside class="side">
-    <nav id="nav"></nav>
-  </aside>
-  <div class="main">
-    <div class="topbar" id="topBar">
-      <span class="chip"><img class="ico" src="assets/icons/star_filled.png" alt=""> <b id="coinTop">0</b></span>
-      <span class="chip" id="planTop">Free</span>
-      <span class="ava" id="avaTop">?</span>
+    <div class="me"><div class="ava" id="ava"></div><div><b id="who"></b><small id="sideSub">Нет подписки</small></div></div>
+    <div class="grp">Главная</div>
+    <button class="nv" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg><span>Обзор</span></button>
+    <button class="nv" data-view="sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg><span>Подписка</span><em class="badge">Beta 50 ₽</em></button>
+    <div class="grp">Аккаунт</div>
+    <button class="nv" data-view="device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Привязка ПК</span></button>
+    <button class="nv" data-view="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>История</span></button>
+    <button class="nv" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-1.99 1.83l-.18 1.57a8 8 0 0 0-1.69.98l-1.53-.63a2 2 0 0 0-2.45.84l-.22.38a2 2 0 0 0 .46 2.52l1.22 1.03a8 8 0 0 0 0 1.96l-1.22 1.03a2 2 0 0 0-.46 2.52l.22.38a2 2 0 0 0 2.45.84l1.53-.63c.52.4 1.08.73 1.69.98l.18 1.57A2 2 0 0 0 11.78 22h.44a2 2 0 0 0 1.99-1.83l.18-1.57c.61-.25 1.17-.58 1.69-.98l1.53.63a2 2 0 0 0 2.45-.84l.22-.38a2 2 0 0 0-.46-2.52l-1.22-1.03a8 8 0 0 0 0-1.96l1.22-1.03a2 2 0 0 0 .46-2.52l-.22-.38a2 2 0 0 0-2.45-.84l-1.53.63a8 8 0 0 0-1.69-.98l-.18-1.57A2 2 0 0 0 12.22 2z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button>
+    <div class="grp">Игра</div>
+    <button class="nv" data-view="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>Ивенты</span><em class="live"></em></button>
+    <button class="nv" data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Статистика</span></button>
+    <a class="nv" href="players.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span>Игроки</span></a>
+    <div class="grp">Сообщество</div>
+    <a class="nv" href="friends.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .7 3 2.3 3.5 5"/></svg><span>Друзья</span></a>
+    <a class="nv" href="media.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m10 9 5 3-5 3z"/></svg><span>Медиа</span></a>
+    <a class="nv" href="support.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>Поддержка</span></a>
+    <a class="nv" id="adminLink" href="admin.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><span>Админ-панель</span></a>
+    <div class="side-bot">
+      <button class="btn ghost full" type="button" data-go="overview" id="sideDl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg><span class="t">Скачать клиент</span></button>
+      <small class="muted">Windows · NiksosSetup.exe</small>
+      <button class="nv out" id="logout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Выйти</span></button>
     </div>
-    <div class="content">
-      <!-- AUTH -->
-      <div id="auth" class="auth-wrap">
+  </aside>
+
+  <main class="content">
+    <!-- Обзор -->
+    <div class="view" data-v="overview">
+      <div class="vhead"><h1 id="dash-title">Привет, <span id="who2"></span></h1><p>Управление подпиской Niksos Client</p></div>
+      <div class="stats">
+        <div><span>Подписка <i class="dot g"></i></span><b id="stPlan">—</b><em id="stPlanSub">статус</em></div>
+        <div><span>Устройства <i class="dot v"></i></span><b id="stDev">—</b><em>привязано к ПК</em></div>
+        <div><span>Beta <i class="dot o"></i></span><b id="stBeta">—</b><em>ранний доступ</em></div>
+      </div>
+      <div class="grid2">
+        <div class="card status">
+          <span class="pill" id="pill"><span class="d"></span><span id="pillText">Нет подписки</span></span>
+          <div class="big" id="statusBig">—</div>
+          <div class="small" id="statusSmall"></div>
+          <button class="btn primary" id="dlBtn" type="button" disabled><span class="spin"></span><span class="t">Скачать клиент</span></button>
+          <div class="msg" id="dlMsg" role="status" aria-live="polite"></div>
+        </div>
         <div class="card">
-          <div class="auth-brand"><img src="assets/logo-white.svg?v=20" alt="">Niksos</div>
-          <h1 id="authTitle">Вход</h1>
-          <div class="field"><label>Никнейм</label><input id="name" autocomplete="username" placeholder="skyn1x"></div>
-          <div class="field"><label>Пароль</label><input id="pass" type="password" autocomplete="current-password"></div>
-          <div class="field hide" id="pass2wrap"><label>Пароль ещё раз</label><input id="pass2" type="password"></div>
-          <button class="btn p" id="authBtn" style="width:100%">Войти</button>
-          <div class="msg" id="authMsg"></div>
-          <div style="margin-top:10px;font-size:13px"><a id="switchMode" href="#" class="muted">Нет аккаунта? Регистрация</a></div>
+          <h2>Ключ или промокод</h2>
+          <p class="desc">Ключ (NIKSOS-XXXX-XXXX-XXXX-XXXX) или промокод. Дни добавляются к текущей подписке.</p>
+          <form id="keyForm" novalidate>
+            <div class="field"><input id="key" class="key" autocomplete="off" spellcheck="false" placeholder="NIKSOS-XXXX-… или ПРОМОКОД" maxlength="40" aria-label="Ключ или промокод"></div>
+            <button class="btn primary full" id="keyBtn" type="submit"><span class="spin"></span><span class="t">Активировать</span></button>
+            <div class="msg" id="keyMsg" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
-      <!-- APP -->
-      <div id="app" class="hide"><div id="view"></div></div>
+      <div class="card promo"><div><h3>Ивенты HolyWorld и FunTime</h3><p class="desc">Что идёт на серверах прямо сейчас — с поиском и сортировкой.</p></div><button class="btn ghost" type="button" data-go="events">Открыть</button></div>
     </div>
-  </div>
-</div>
-<footer class="ft"><span>© Niksos Client · Minecraft 1.21.11</span><span><a href="support.html">Поддержка</a> · <a href="terms.html">Правила</a></span></footer>
-<script src="assets/config.js?v=13"></script>
-<script src="assets/niksos-api.js?v=notices"></script>
-<script>
-(function(){
-const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=(n,cls)=>'<img class="'+(cls||'ico')+'" src="assets/icons/'+n+'.png" alt="">';
-const NAV=[
- ['',[['overview','Обзор','grid'],['sub','Подписка и баланс','star'],['cosmetics','Косметика','palette','New'],['roulette','Рулетка','orbit'],['market','Маркет','backpack'],['friends','Друзья и подарки','friends']]],
- ['Игра',[['hwid','HWiD','monitor'],['skin','Стиль ника и скин','wand'],['configs','Конфиги и файлы','folder'],['stats','Статистика и топы','activity'],['events','Ивенты','flame'],['exchange','Биржа','refresh','New']]],
- ['Аккаунт',[['profile','Профиль','player'],['security','Безопасность','lock'],['settings','Настройки','gear']]],
- ['Партнёрам',[['earn','Заработок','spark']]],
- ['Помощь',[['support','Поддержка','chat']]],
- ['Лаунчер',[['download','Скачать для Windows','play']]]
-];
-const COSM=[['Аксо-хоровод','wand',199,'Легендарная'],['Вороний вихрь','orbit',149,'Эпическая'],['Логотипы','tiles',99,'Необычная'],['Демонические глаза','eye',199,'Мифическая']];
-let S={page:'overview',name:'',hash:'',lic:null,demo:false,coins:0,data:{}};
-const store={get:k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>sessionStorage.setItem(k,JSON.stringify(v)),del:k=>sessionStorage.removeItem(k)};
-async function api(fn,...a){try{if(window.NiksosApi&&NiksosApi[fn])return await NiksosApi[fn](...a)}catch(e){console.warn('api',fn,e)}return null}
-function planName(){const l=S.lic||{};const p=(l.plan||l.tariff||l.sub||'').toString().toLowerCase();if(l.beta||p==='beta')return(l.premium?'Premium Beta':'Beta');return l.premium||p==='premium'?'Premium':(l.alpha?'Alpha':(l.active||l.status==='ok'&&l.until?'Активна':'Free'))}
-function isPrem(){const l=S.lic||{};const p=(l.plan||l.tariff||'').toString().toLowerCase();return !!(l.premium||l.beta||l.alpha||p.includes('premium'))}
-function coins(){const l=S.lic||{};return Number(l.coins??l.balance??S.coins??0)||0}
-function until(){const l=S.lic||{};const u=l.until||l.expires||l.expires_at||l.sub_until;if(!u)return '—';const d=new Date(u);return isNaN(d)?String(u):d.toLocaleDateString('ru-RU')}
-/* ---------- auth ---------- */
-let reg=false;
-$('#switchMode').onclick=e=>{e.preventDefault();reg=!reg;$('#authTitle').textContent=reg?'Регистрация':'Вход';$('#authBtn').textContent=reg?'Создать аккаунт':'Войти';$('#pass2wrap').classList.toggle('hide',!reg);$('#switchMode').textContent=reg?'Уже есть аккаунт? Вход':'Нет аккаунта? Регистрация';$('#authMsg').textContent=''};
-$('#authBtn').onclick=async()=>{
- const name=$('#name').value.trim().toLowerCase(),pass=$('#pass').value,msg=$('#authMsg');
- msg.className='msg';msg.textContent='';
- if(name.length<3){msg.className='msg err';msg.textContent='Ник минимум 3 символа';return}
- if(pass.length<4){msg.className='msg err';msg.textContent='Пароль минимум 4 символа';return}
- if(reg&&pass!==$('#pass2').value){msg.className='msg err';msg.textContent='Пароли не совпадают';return}
- if(!window.NiksosApi){S.demo=true;S.name=name;S.hash='demo';S.lic={status:'ok',plan:'Free',coins:0};openApp();return}
- msg.textContent='Проверяем…';
- const hash=await NiksosApi.authHash(name,pass);
- if(reg){const r=await NiksosApi.register(name,hash);if(r&&r.error&&!/exists|есть|занят/i.test(r.error)){msg.className='msg err';msg.textContent=r.error;return}}
- const lic=await NiksosApi.license(name,hash);
- if(!lic){msg.className='msg err';msg.textContent='Нет ответа от сервера. Попробуйте позже.';return}
- if(!reg&&lic.status!=='ok'&&lic.error){msg.className='msg err';msg.textContent=lic.error;return}
- if(!reg&&lic.status==='bad'&&!lic.plan){msg.className='msg err';msg.textContent='Неверный логин или пароль';return}
- S.name=name;S.hash=hash;S.lic=lic;store.set('niksos',{name,hash});openApp();
-};
-/* ---------- app ---------- */
-function openApp(){$('#auth').classList.add('hide');$('#shell').style.display='flex';$('#app').classList.remove('hide');renderNav();go(S.page)}
-$('#avaTop').onclick=()=>go('profile');
-function renderNav(){
- let h='';
- for(const[g,items]of NAV){if(g)h+=`<div class="grp">${esc(g)}</div>`;for(const[id,label,icon,tag]of items){h+=`<a href="#${id}" data-p="${id}" class="${S.page===id?'on':''}"><img class="ic" src="assets/icons/${icon}.png" alt="">${esc(label)}${tag?`<span class="tag">${tag}</span>`:''}</a>`}}
- $('#nav').innerHTML=h;
- $('#nav').querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.p)});
-}
-function topbar(){$('#coinTop').textContent=coins();$('#planTop').textContent=planName();$('#avaTop').textContent=(S.name||'?').slice(0,1).toUpperCase()}
-function go(p){S.page=p;location.hash=p;renderNav();topbar();const v=$('#view');v.innerHTML=(VIEWS[p]||VIEWS.overview)();if(bind[p])bind[p](v)}
-window.addEventListener('hashchange',()=>{if(!$('#app').classList.contains('hide')){const p=location.hash.replace('#','');if(p&&p!==S.page&&VIEWS[p])go(p)}});
-/* ---------- views ---------- */
-const VIEWS={};
-VIEWS.overview=()=>`<h1>Привет, ${esc(S.name||'игрок')}</h1>
- <div class="banner"><div><span class="chip">${esc(planName())}</span><h3>Открой все функции клиента</h3><p>Все визуалы и косметика Premium в одной подписке</p></div><div class="acts"><span class="link">Что входит ›</span><button class="btn" data-go="sub">${isPrem()?'Продлить Premium':'Оформить Premium'}</button></div></div>
- <div class="promo"><div><div class="small">Новогодняя рулетка</div><h3>Бесплатная прокрутка ждёт</h3><p>Дни Premium, скидка на подписку, сброс HWID или коины — сразу на аккаунт.</p><button class="btn p sm" data-go="roulette">Крутить бесплатно</button></div><div class="art"><img src="assets/icons/orbit.png" alt=""></div></div>
- <h2>Аккаунт</h2>
- <div class="rows">
-  <div class="row"><div class="ric"><img src="assets/icons/play.png" alt=""></div><div class="tx"><b>Лаунчер Niksos</b><span>Для Windows · вход под логином ${esc(S.name||'—')}</span></div><div class="right"><button class="btn sm" data-act="dl">Скачать</button></div></div>
-  <div class="row"><div class="ric"><img src="assets/icons/star_filled.png" alt=""></div><div class="tx"><b>Баланс</b><span>Коины — на косметику, маркет и подарки</span></div><div class="right"><span class="chip">${ic('star_filled')} ${coins()}</span><button class="btn sm" data-act="topup">Пополнить</button></div></div>
-  <div class="row"><div class="ric"><img src="assets/icons/lock.png" alt=""></div><div class="tx"><b>Ключ активации</b><span>Подписка, коины или косметика — сразу на аккаунт</span></div><div class="right"><button class="btn sm" data-go="sub">Ввести ключ</button></div></div>
-  <div class="row"><div class="ric"><img src="assets/icons/monitor.png" alt=""></div><div class="tx"><b>Привязка к компьютеру</b><span>Подписка работает на одном ПК. Сменил — сбрось привязку</span></div><div class="right"><button class="btn sm" data-go="hwid">Открыть ›</button></div></div>
+
+    <!-- Подписка -->
+    <div class="view" data-v="sub" hidden>
+      <div class="vhead"><h1>Подписка</h1><p>Оплата картой или СБП, дни складываются с текущими.</p></div>
+      <div class="card" id="buyBox">
+        <div class="plans">
+          <button class="plan" type="button" data-plan="7d"><span class="spin"></span><span class="t"><small>7 дней</small><b>40 ₽</b><em>≈ 5,7 ₽/день</em></span></button>
+          <button class="plan hot" type="button" data-plan="30d"><span class="spin"></span><span class="t"><i class="tag">Популярный</i><small>30 дней</small><b>120 ₽</b><em>≈ 4 ₽/день</em></span></button>
+          <button class="plan" type="button" data-plan="90d"><span class="spin"></span><span class="t"><small>90 дней</small><b>190 ₽</b><em>≈ 2,1 ₽/день</em></span></button>
+          <button class="plan" type="button" data-plan="forever"><span class="spin"></span><span class="t"><i class="tag g">Выгодно</i><small>Навсегда</small><b>280 ₽</b><em>один платёж</em></span></button>
+        </div>
+        <p class="desc fine">Оплачивая, ты принимаешь <a href="terms.html">Пользовательское соглашение</a> и <a href="privacy.html">Политику конфиденциальности</a>.</p>
+        <div class="small" id="provWrap" style="display:none">Способ оплаты:
+          <label><input type="radio" name="prov" value="anypay"> AnyPay</label>
+          <label><input type="radio" name="prov" value="rollypay"> RollyPay</label></div>
+        <label class="small" id="testWrap" style="display:none"><input type="checkbox" id="testPay"> Тестовый платёж RollyPay (sandbox, без денег) — видно только админу</label>
+        <div class="msg" id="buyMsg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="card beta">
+        <div><h3>Beta — 50 ₽ один раз <i class="tag o">Beta</i></h3>
+        <p class="desc">Дополнение к основной подписке: доступ к Beta-функциям Niksos и статус Beta в лаунчере. Работает только при активной основной подписке. Это не отдельная версия Minecraft.</p>
+        <p class="small" id="betaState" role="status">Проверяем доступ…</p></div>
+        <button class="btn ghost" type="button" id="betaBuy" data-plan="beta" disabled><span class="spin"></span><span class="t">Купить Бету — 50 ₽</span></button>
+      </div>
+    </div>
+
+    <!-- Привязка -->
+    <div class="view" data-v="device" hidden>
+      <div class="vhead"><h1>Привязка к ПК</h1><p>Подписка работает на одном компьютере.</p></div>
+      <div class="card">
+        <h2>Устройства <span id="devCount" class="muted"></span></h2>
+        <p class="desc" id="devText"></p>
+        <button class="btn ghost" id="resetBtn" type="button" disabled><span class="spin"></span><span class="t">Сбросить привязку</span></button>
+        <div class="small muted" id="resetNote"></div>
+        <div class="msg" id="resetMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- История -->
+    <div class="view" data-v="history" hidden>
+      <div class="vhead"><h1>История</h1><p>Покупки и активации ключей.</p></div>
+      <div class="card"><div id="hist"></div></div>
+    </div>
+
+    <!-- Настройки аккаунта -->
+    <div class="view settings-view" data-v="settings" hidden>
+      <div class="vhead settings-head"><h1>Настройки аккаунта</h1><p>Управление данными и подключениями аккаунта.</p></div>
+      <div class="settings-tabs" role="tablist" aria-label="Настройки аккаунта">
+        <button id="settings-tab-general" type="button" role="tab" aria-selected="true" aria-controls="settings-panel-general" tabindex="0" data-settings-tab="general">Общие</button>
+        <button id="settings-tab-security" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-security" tabindex="-1" data-settings-tab="security">Безопасность</button>
+        <button id="settings-tab-hwid" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-hwid" tabindex="-1" data-settings-tab="hwid">HWID</button>
+        <button id="settings-tab-integrations" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-integrations" tabindex="-1" data-settings-tab="integrations">Интеграции</button>
+        <button id="settings-tab-notifications" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-notifications" tabindex="-1" data-settings-tab="notifications">Уведомления</button>
+      </div>
+      <div class="settings-panels">
+        <section id="settings-panel-general" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-general" tabindex="0" data-settings-panel="general">
+          <article class="settings-card">
+            <div class="settings-card-head"><div><h2>Регион</h2><p>Регион аккаунта и его настройки.</p></div><span class="settings-status is-muted">Недоступно</span></div>
+            <div class="settings-card-body"><p class="settings-copy">Серверный API кабинета не предоставляет регион и не поддерживает его сохранение. Здесь нет выбранного значения.</p></div>
+          </article>
+          <article class="settings-card">
+            <div class="settings-card-head"><div><h2>Приватность профиля</h2><p>Управление видимостью данных.</p></div><span class="settings-status is-muted">Недоступно</span></div>
+            <div class="settings-card-body"><p class="settings-copy">Настроек видимости и серверного сохранения приватности в текущем API нет. Значения из этой страницы не будут отправляться или храниться локально.</p></div>
+          </article>
+        </section>
+        <section id="settings-panel-security" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-security" tabindex="0" data-settings-panel="security" hidden>
+          <article class="settings-card">
+            <div class="settings-card-head"><div><h2>Безопасность аккаунта</h2><p>Вход в кабинет использует систему авторизации Niksos по нику и паролю.</p></div></div>
+            <div class="settings-card-body settings-list">
+              <div class="settings-item"><div><h3>Email</h3><p>Привязка и подтверждение адреса пока не подключены. Состояние email не показывается.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
+              <div class="settings-item"><div><h3>Смена пароля</h3><p>Для этого нет серверной операции; пароль или его хэш здесь не принимаются.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
+              <div class="settings-item"><div><h3>Двухфакторная защита</h3><p>Нет серверного подключения, проверки кодов и восстановления 2FA.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
+              <div class="settings-item"><div><h3>Сессии</h3><p>Сервер не предоставляет список сессий или отзыв отдельных устройств.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
+              <div class="settings-item"><div><h3>Удаление аккаунта</h3><p>В проекте описано только администраторское удаление. Самостоятельной серверной операции нет.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
+            </div>
+          </article>
+        </section>
+        <section id="settings-panel-hwid" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-hwid" tabindex="0" data-settings-panel="hwid" hidden>
+          <article class="settings-card">
+            <div class="settings-card-head"><div><h2>Привязка к компьютеру</h2><p>Статус ниже приходит из ответа лицензии Niksos.</p></div><span class="settings-status is-muted" id="settingsHwidStatus" aria-live="polite">Проверяем…</span></div>
+            <div class="settings-card-body">
+              <p class="settings-metric" id="settingsHwidCount" role="status" aria-live="polite">Загружаем статус привязки…</p>
+              <p class="settings-copy">API сообщает только количество устройств, без модели компьютера или его характеристик. Сброс выполняется через существующий защищённый поток кабинета.</p>
+            </div>
+            <div class="settings-card-foot"><span>Подтверждение и возможная оплата остаются в текущем разделе HWID.</span><button class="btn ghost settings-action" type="button" data-go="device">Открыть управление HWID</button></div>
+          </article>
+        </section>
+        <section id="settings-panel-integrations" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-integrations" tabindex="0" data-settings-panel="integrations" hidden>
+          <div class="settings-grid">
+            <article class="settings-card">
+              <div class="settings-card-head"><div><h2>Discord</h2><p>Официальное сообщество Niksos.</p></div><span class="settings-status is-muted">Нет API привязки</span></div>
+              <div class="settings-card-body"><p class="settings-copy">В кабинете нет серверной привязки Discord. Ссылка ниже открывает сервер сообщества, но не подключает аккаунт.</p></div>
+              <div class="settings-card-foot"><span>Публичная ссылка из конфигурации сайта.</span><a class="btn ghost settings-action" id="settingsDiscordLink" href="#" target="_blank" rel="noopener noreferrer">Открыть сервер</a></div>
+            </article>
+            <article class="settings-card">
+              <div class="settings-card-head"><div><h2>YouTube и TikTok</h2><p>Заявки на участие в медиа-программе.</p></div><span class="settings-status is-muted" id="settingsMediaBadge">Проверка не выполнена</span></div>
+              <div class="settings-card-body"><p class="settings-copy" id="settingsMediaState" role="status" aria-live="polite">Статус заявки появится после входа и ответа сервера.</p></div>
+              <div class="settings-card-foot"><span>Это статус заявки, не OAuth-подтверждение владения каналом.</span><a class="btn ghost settings-action" href="media.html#apply">Открыть медиа-программу</a></div>
+            </article>
+          </div>
+        </section>
+        <section id="settings-panel-notifications" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-notifications" tabindex="0" data-settings-panel="notifications" hidden>
+          <article class="settings-card">
+            <div class="settings-card-head"><div><h2>Уведомления</h2><p>Выбор событий и каналов доставки.</p></div><span class="settings-status is-muted">Недоступно</span></div>
+            <div class="settings-card-body"><p class="settings-copy">Для пользовательских предпочтений нет полей и API. Найденный черновик миграции относится к объявлениям лаунчера и не включает настройки уведомлений аккаунта.</p></div>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    <!-- Ивенты -->
+    <div class="view" data-v="events" hidden>
+      <div class="vhead"><h1>Ивенты</h1><p>Что происходит на серверах.</p></div>
+      <div class="seg srv" role="tablist" id="evSrv">
+        <button role="tab" aria-selected="true" data-src="holyworld">HolyWorld</button>
+        <button role="tab" aria-selected="false" data-src="funtime">FunTime</button>
+      </div>
+      <div class="stats">
+        <div><span>Позиции <i class="dot v"></i></span><b id="evTotal">—</b><em id="evUpd">обновление…</em></div>
+        <div><span>Ивенты <i class="dot o"></i></span><b id="evCount">—</b><em>идут сейчас</em></div>
+        <div><span>Шахты <i class="dot b"></i></span><b id="evMines">—</b><em>до сброса</em></div>
+      </div>
+      <div class="card evcard">
+        <div class="evhead"><div><h2>Ивенты и шахты</h2><p class="desc" id="evSub">Что идёт прямо сейчас.</p></div><span class="cnt" id="evShown">0</span></div>
+        <div class="evtools">
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="evQ" placeholder="Найти ивент, сервер или редкость…" autocomplete="off"></label>
+          <select id="evType" aria-label="Тип"><option value="all">Все</option><option value="event">Ивенты</option><option value="mine">Шахты</option></select>
+          <select id="evMode" aria-label="Режим"><option value="">Все режимы</option></select>
+          <select id="evSort" aria-label="Сортировка">
+            <option value="time:1">Время ↑</option><option value="time:-1">Время ↓</option>
+            <option value="name:1">Название А–Я</option><option value="name:-1">Название Я–А</option>
+            <option value="server:1">Сервер ↑</option><option value="server:-1">Сервер ↓</option>
+            <option value="rar:-1">Редкость: сначала лучшие</option><option value="rar:1">Редкость: сначала обычные</option>
+            <option value="phase:1">Статус</option>
+          </select>
+        </div>
+        <div class="tbl"><table id="evTable">
+          <thead><tr><th data-k="name">Название</th><th data-k="server">Сервер</th><th data-k="rar">Редкость</th><th data-k="phase">Статус</th><th data-k="time" class="r">Время</th></tr></thead>
+          <tbody id="evBody"><tr><td colspan="5" class="empty">Загрузка…</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- Статистика -->
+    <div class="view" data-v="stats" hidden>
+      <div class="vhead"><h1>Статистика</h1><p>Твои часы, убийства и сессии в Niksos Client.</p></div>
+      <div class="stats" id="stStats">
+        <div><span>Часы <i class="dot g"></i></span><b id="stHours">—</b><em>за всё время</em></div>
+        <div><span>Убийств <i class="dot o"></i></span><b id="stKills">—</b><em>игроков</em></div>
+        <div><span>Сессий <i class="dot b"></i></span><b id="stSessions">—</b><em>запусков клиента</em></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Игроки</h2>
+          <p class="desc">Топ игроков Niksos: часы в игре, убийства и сессии.</p>
+          <a class="btn primary" href="players.html" style="margin-top:12px">Открыть игроков</a>
+          <div class="small muted" style="margin-top:10px">Профиль любого игрока — по клику из списка.</div>
+        </div>
+        <div class="card">
+          <h2>Достижения</h2>
+          <p class="desc">Получено: <b id="stAch">—</b> · любимый сервер: <b id="stFav">—</b></p>
+          <div id="stAchList" class="small muted" style="margin-top:8px">Загрузка…</div>
+          <a class="btn" id="stProfileLink" href="u.html" style="margin-top:14px">Открыть профиль</a>
+        </div>
+      </div>
+    </div>
+  </main>
  </div>
- <div style="display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px"><h2 style="margin:0">Косметика</h2><a class="muted" style="font-size:13.5px" href="#" data-go="cosmetics">Весь магазин ›</a></div>
- <div class="grid">${COSM.map(c=>cosmCard(c)).join('')}</div>`;
-function cosmCard(c){const[n,icn,price,rar]=c;return `<div class="item"><div class="pic"><span class="new">Новинка</span>${ic(icn,'emblem')}</div><div class="body"><b>${n}</b><div class="meta"><span class="price">${ic('star_filled')} ${price}</span><span class="rar">${rar}</span></div><button class="btn p sm" data-buy="${esc(n)}">${ic('backpack')} Купить</button></div></div>`}
-VIEWS.sub=()=>`<h1>Подписка и баланс</h1>
- <div class="two"><div><div class="card"><div class="chips"><span class="chip">Тариф: <b>${esc(planName())}</b></span><span class="chip">До: <b>${esc(until())}</b></span><span class="chip">${ic('star_filled')} <b>${coins()}</b></span></div>
-  <div class="field"><label>Ключ или промокод</label><input id="keyInput" placeholder="NKS-XXXX-XXXX"></div>
-  <div style="display:flex;gap:10px"><button class="btn p" id="keyBtn">Активировать</button><a class="btn" href="index.html#pricing">Оформить Premium</a></div><div class="msg" id="keyMsg"></div></div>
-  <h2>Тарифы</h2><div class="grid">${[['Free','Базовые визуалы и HUD','0 ₽','star'],['Beta','Все функции + новинки Beta (+50 ₽ разово)','50 ₽','spark'],['Premium','Все визуалы, косметика и анимации','от 199 ₽','star_filled']].map(t=>`<div class="item"><div class="pic">${ic(t[3],'emblem')}</div><div class="body"><b>${t[0]}</b><span class="dim" style="font-size:12.5px">${t[1]}</span><div class="meta"><span class="price">${t[2]}</span></div></div></div>`).join('')}</div></div>
-  <div class="sidecard"><img class="em" src="assets/icons/party.png" alt=""><h4>Забусти наш Discord — кейс в подарок</h4><p>Осталось поставить буст — первый кейс через 7 дней, дальше каждые 30.</p><a class="btn p" href="https://discord.gg/" target="_blank" rel="noopener">Забустить</a></div></div>`;
-VIEWS.cosmetics=()=>`<h1>Косметика</h1><p class="muted" style="margin-bottom:16px">Косметика покупается за коины. Баланс: <b>${ic('star_filled')} ${coins()}</b></p><div class="grid">${COSM.map(c=>cosmCard(c)).join('')}</div>`;
-VIEWS.roulette=()=>`<h1>Рулетка</h1><div class="card" style="text-align:center;padding:44px 20px">${ic('orbit','emblem')}<h2 style="margin:10px 0 6px">Новогодняя рулетка</h2><p class="muted">Один бесплатный прокрут в день: дни Premium, скидка, сброс HWID или коины.</p><button class="btn p" id="spinBtn" style="margin-top:18px">Крутить бесплатно</button><div class="msg" id="spinMsg"></div></div>`;
-VIEWS.market=()=>`<h1>Маркет</h1><p class="muted" style="margin-bottom:16px">Товары за коины и ключи. Скоро больше позиций.</p><div class="grid">${[['Ключ к оружию ×5','swords'],['Ключ к броне ×5','lock'],['Ключ к ресурсам ×5','backpack'],['Сброс HWID','refresh'],['Дни Premium','star_filled'],['Кейс в подарок','party']].map(m=>`<div class="item"><div class="pic">${ic(m[1],'emblem')}</div><div class="body"><b>${m[0]}</b><div class="meta"><span class="price">скоро</span><span>за коины</span></div></div></div>`).join('')}</div>`;
-VIEWS.friends=()=>`<h1>Друзья и подарки</h1><div class="card"><p class="muted">Друзья, подарки и подарочные ключи.</p><div style="margin-top:14px"><a class="btn p" href="friends.html">Открыть страницу друзей</a></div></div>`;
-VIEWS.hwid=()=>`<h1>HWiD</h1><div class="card"><p class="muted" style="margin-bottom:12px">Подписка привязана к одному компьютеру. Если сменил ПК — сбрось привязку (не чаще раза в сутки).</p><div class="kv"><span>Статус привязки</span><b>${esc((S.lic&&(S.lic.hwid||S.lic.hwid_text))||'Активна')}</b></div><button class="btn p" id="hwidBtn" style="margin-top:16px">Сбросить привязку</button><div class="msg" id="hwidMsg"></div></div>`;
-VIEWS.skin=()=>`<h1>Стиль ника и скин</h1><div class="card"><p class="muted">Кастомный стиль ника, скин и 3D-слои для друзей. Настройка — в лаунчере (вкладка Моды → Niksos Interface).</p><div class="kv" style="margin-top:12px"><span>Скин</span><b>—</b></div><div class="kv"><span>Стиль ника</span><b>—</b></div><button class="btn" style="margin-top:16px" data-act="dl">Скачать лаунчер</button></div>`;
-VIEWS.configs=()=>`<h1>Конфиги и файлы</h1><div class="card"><p class="muted">Конфиги хранятся в лаунчере и привязываются к аккаунту. Сохранение и загрузка — из игры (Click GUI → Конфиги).</p></div>`;
-VIEWS.stats=()=>`<h1>Статистика и топы</h1><div class="card" id="statsBox"><div class="muted" style="font-size:13px">Загрузка статистики…</div></div><h2>Игроки</h2><div id="playersBox"><div class="card muted">Загрузка игроков…</div></div>`;
-VIEWS.events=()=>`<h1>Ивенты</h1><div class="card"><p class="muted">Ивенты и шахты HolyWorld и FunTime.</p><div style="display:flex;gap:10px;margin-top:16px"><a class="btn p" href="events.html">Ивенты серверов</a><a class="btn" href="leaderboard.html">Лидерборд</a></div></div>`;
-VIEWS.exchange=()=>`<h1>Биржа</h1><div class="card"><p class="muted">Курс коинов, обмен и подарочные коды. Раздел в разработке.</p><div class="kv" style="margin-top:12px"><span>Курс</span><b>1 ₽ = 1 ◆</b></div></div>`;
-VIEWS.profile=()=>playerCard({name:S.name,me:true});
-VIEWS.security=()=>`<h1>Безопасность</h1><div class="card"><p class="muted">Пароль меняется через сброс на сайте. Двухфакторная защита и сессии — в разделе настроек.</p><div class="kv" style="margin-top:12px"><span>Аккаунт</span><b>${esc(S.name||'—')}</b></div><div class="kv"><span>Сессия</span><b>Активна</b></div><button class="btn" style="margin-top:16px" id="logout2">Выйти из аккаунта</button></div>`;
-VIEWS.settings=()=>`<h1>Настройки</h1><div class="card"><div class="kv"><span>Регион</span><b>Авто</b></div><div class="kv"><span>Приватность профиля</span><b>Публичный</b></div><div class="kv"><span>Уведомления</span><b>Включены</b></div><div class="kv"><span>Язык</span><b>Русский</b></div></div>`;
-VIEWS.earn=()=>`<h1>Заработок</h1><div class="card"><p class="muted">Партнёрская программа: приглашай друзей и получай коины и дни Premium.</p><div class="field" style="margin-top:14px"><label>Твоя ссылка</label><input readonly value="https://niksos.ru/?ref=${esc(S.name||'')}"></div></div>`;
-VIEWS.support=()=>`<h1>Поддержка</h1><div class="card"><p class="muted">Ответим на вопросы по подписке, ключам и лаунчеру.</p><div style="display:flex;gap:10px;margin-top:16px"><a class="btn p" href="support.html">Написать в поддержку</a><a class="btn" href="terms.html">Правила</a></div></div>`;
-VIEWS.download=()=>`<h1>Скачать для Windows</h1><div class="card"><p class="muted">Лаунчер Niksos для Windows 10/11. Вход — по логину ${esc(S.name||'аккаунта')}.</p><button class="btn p" style="margin-top:16px" data-act="dl">Скачать лаунчер</button><div class="msg" id="dlMsg"></div></div>`;
-/* ---------- bindings ---------- */
-const bind={};
-bind.overview=v=>v.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{if(b.dataset.go){e.preventDefault();go(b.dataset.go)}});
-bind.cosmetics=bind.overview;
-bind.sub=v=>{
- v.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();go(b.dataset.go)});
- v.querySelector('#keyBtn').onclick=async()=>{const k=v.querySelector('#keyInput').value.trim();const m=v.querySelector('#keyMsg');m.className='msg';if(!k){m.textContent='Введи ключ';return}m.textContent='Активируем…';
-  const r=await api('activate',S.name,S.hash,k);if(r){m.className='msg '+(r.error?'err':'ok');m.textContent=r.error||r.message||'Ключ активирован';if(!r.error){S.lic=await api('license',S.name,S.hash)||S.lic;topbar()}}else{m.className='msg err';m.textContent='Сервер не ответил. Попробуй позже.'}};
-};
-bind.roulette=v=>{const btn=v.querySelector('#spinBtn'),msg=v.querySelector('#spinMsg');const key='niksos_spin_'+S.name;btn.onclick=()=>{const day=new Date().toISOString().slice(0,10);if(localStorage.getItem(key)===day){msg.className='msg err';msg.textContent='Сегодня уже крутили — приходи завтра';return}const prizes=['3 дня Premium','скидка 10% на подписку','Сброс HWID','15 ◆ коинов','Ключ к ресурсам ×5'];const p=prizes[Math.floor(Math.random()*prizes.length)];localStorage.setItem(key,day);msg.className='msg ok';msg.textContent='Выпало: '+p}};
-bind.hwid=v=>{const btn=v.querySelector('#hwidBtn'),msg=v.querySelector('#hwidMsg');btn.onclick=async()=>{msg.className='msg';msg.textContent='Сбрасываем…';const r=await api('hwidReset',S.name,S.hash);msg.className='msg '+(r&&!r.error?'ok':'err');msg.textContent=(r&&(r.message||r.error))||'Сервер не ответил. Попробуй позже.'}};
-bind.stats=async v=>{
- let top=await api('leaderboard');let list=Array.isArray(top)?top:(top&&(top.players||top.rows||top.data))||[];
- const box=v.querySelector('#playersBox');
- if(!list.length){box.innerHTML='<div class="card muted">Список игроков пуст или сервер не ответил.</div>';return}
- box.innerHTML=list.slice(0,50).map(p=>{const n=p.name||p.nick||'—';return `<div class="pcard" data-p="${esc(n)}"><span class="ava">${esc(n.slice(0,1).toUpperCase())}</span><div><b>${esc(n)}</b><span>${Number(p.hours||p.playtime||0)} ч в игре · ${Number(p.kills||0)} убийств</span></div></div>`}).join('');
- box.querySelectorAll('.pcard').forEach(c=>c.onclick=()=>showPlayer(c.dataset.p));
-};
-bind.events=bind.overview;bind.exchange=bind.overview;bind.support=bind.overview;bind.skin=bind.overview;bind.download=bind.overview;
-bind.profile=v=>v.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();go(b.dataset.go)});
-bind.security=v=>{const b=v.querySelector('#logout2');if(b)b.onclick=logout};
-document.addEventListener('click',e=>{const d=e.target.closest('[data-act="dl"]');if(d){const m=document.querySelector('#dlMsg');if(window.NiksosApi&&NiksosApi.download){NiksosApi.download().then(r=>{if(r&&r.url)location.href=r.url}).catch(()=>{})}else if(m)m.textContent='Скачивание доступно после загрузки страницы'}});
-function logout(){store.del('niksos');store.del('niksos_ck');S={page:'overview',name:'',hash:'',lic:null,demo:false,coins:0,data:{}};$('#app').classList.add('hide');$('#shell').style.display='none';$('#auth').classList.remove('hide');$('#pass').value=''}
-/* ---------- players ---------- */
-function playerCard(p){
- const n=esc(p.name||'—'),ini=(p.name||'?').slice(0,1).toUpperCase(),h=Number(p.hours||p.playtime||0),ach=p.ach||[3,56],fr=p.friends||0,sub=p.subs||0;
- return `<div class="card" style="margin-bottom:16px"><div style="display:flex;gap:14px;align-items:center"><span class="ava" style="width:54px;height:54px;font-size:20px">${ini}</span><div><h1 style="margin:0">${n}</h1><div class="muted" style="font-size:12.5px"><span style="color:#fff">●</span> Игрок Niksos ${esc(p.since?'· в Niksos с '+p.since:'')}</div></div></div>
- <div class="chips" style="margin:14px 0 8px"><span class="chip">${esc(p.tag||'игрок Niksos')}</span></div><p class="muted" style="font-size:13px">${esc(p.about||'')}</p>
- <div class="kv" style="border:0"><span>Часа в игре</span><b>${h}</b></div><div class="kv" style="border:0"><span>Достижений</span><b>${ach[0]}/${ach[1]}</b></div><div class="kv" style="border:0"><span>Друзей</span><b>${fr}</b></div><div class="kv" style="border:0"><span>Подписчиков</span><b>${sub}</b></div></div>
- <div class="two"><div><h2>Косметика</h2><div class="card">${esc(p.cosmetic||'Tykvennaya Konfetn...')} · Обычная</div>
- <h2>Статистика</h2><div class="card"><div class="kv"><span>Убийств игроков</span><b>${Number(p.kills||0)}</b></div><div class="kv"><span>Убийств мобов</span><b>${Number(p.mobKills||0)}</b></div><div class="kv"><span>Блоков добыто</span><b>${Number(p.blocks||0)}</b></div><div class="kv"><span>Любимые серверы</span><b>${esc(p.favServer||'singleplayer')} ${h} ч</b></div><div class="bar"><i style="width:${Math.min(100,h*10)}%"></i></div></div>
- <h2>Достижения <span class="dim" style="font-size:13px;font-weight:400">${ach[0]} из ${ach[1]}</span></h2><div class="card muted">Пока открыто ${ach[0]} из ${ach[1]}.</div></div>
- <div><h2>Комментарии</h2><div class="card"><div class="field"><input placeholder="Написать ${n}..."></div><button class="btn p sm">Отправить</button><p class="muted" style="margin-top:12px;font-size:13px">Комментариев пока нет — будь первым.</p></div></div></div>`;
-}
-async function showPlayer(name){
- const info=await api('publicProfile',name);S.data.p=(info&&(info.profile||info))||{name};
- go('players');}
-VIEWS.players=()=>playerCard(S.data.p||{name:''});
-bind.players=v=>{};
-/* ---------- boot ---------- */
-(async function(){
- const demo=new URLSearchParams(location.search).has('demo');
- if(demo){S.demo=true;S.name='skyn1x';S.hash='demo';S.lic={status:'ok',plan:'Free',coins:0};openApp();return}
- const s=store.get('niksos');
- if(s&&s.name){S.name=s.name;S.hash=s.hash;const lic=await api('license',s.name,s.hash);if(lic&&lic.status==='ok'){S.lic=lic;openApp();return}if(!window.NiksosApi){S.lic={status:'ok',plan:'Free',coins:0};openApp();return}store.del('niksos')}
-})();
-})();
-</script>
+</section>
+<dialog id="checkoutDialog" class="checkout-dialog" aria-labelledby="checkoutTitle" aria-describedby="checkoutSub">
+  <div class="checkout-head"><h2 id="checkoutTitle">Оформление покупки</h2><button id="checkoutClose" type="button" class="checkout-close" aria-label="Закрыть">×</button></div>
+  <p class="checkout-sub" id="checkoutSub">Подписка для профиля <strong id="checkoutProfile"></strong><br><span id="checkoutProvider"></span></p>
+  <div class="checkout-summary" aria-live="polite">
+    <div class="checkout-row"><span id="checkoutPlan"></span><span id="checkoutBase">—</span></div>
+    <div class="checkout-row" id="checkoutDiscountRow" hidden><span id="checkoutDiscountLabel">Скидка</span><span id="checkoutDiscount"></span></div>
+    <div class="checkout-row checkout-total"><span>Итого</span><strong id="checkoutTotal">—</strong></div>
+  </div>
+  <form id="checkoutForm" novalidate>
+    <label for="checkoutCode" class="checkout-label">Промокод <span style="font-weight:400;color:#b3b3b3">· необязательно</span></label>
+    <div class="checkout-inputs"><input id="checkoutCode" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Например, SUMMER15" aria-describedby="checkoutHint checkoutFeedback"><button id="checkoutApply" class="btn ghost" type="submit">Применить</button></div>
+    <p class="checkout-note" id="checkoutHint">Промокод уменьшает стоимость, но не меняет срок подписки.</p>
+  </form>
+  <button type="button" id="checkoutRemove" class="checkout-remove" hidden>Убрать промокод</button>
+  <p id="checkoutFeedback" class="checkout-feedback" role="status" aria-live="polite"></p>
+  <button id="checkoutPay" type="button" class="btn primary checkout-pay" disabled>Перейти к оплате</button>
+  <p class="checkout-legal">Нажимая «Оплатить», ты принимаешь <a href="terms.html">условия покупки</a> и <a href="privacy.html">политику конфиденциальности</a>. Оплата откроется на странице платёжной системы.</p>
+</dialog>
+
+
+<script src="assets/config.js?v=13"></script>
+<script src="assets/niksos-api.js?v=downloadfix-2"></script>
+<script src="assets/niksos-cloud.js?v=1"></script>
+<script src="assets/checkout.js?v=33beta-promos"></script>
+<script src="assets/account.js?v=downloadfix-2"></script>
+<script src="assets/cabinet.js?v=1"></script>
+<script src="assets/events.js?v=1"></script>
+<script src="assets/account-settings.js?v=1"></script>
+<script src="assets/account-stats.js?v=1"></script>
 </body>
 </html>
