@@ -79,11 +79,9 @@ img{display:block;max-width:100%}
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px}
 .ach{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:.2s}
 .ach:hover{border-color:rgba(255,255,255,.2);background:var(--surface2)}
-.ach .ach-ico{font-size:30px;line-height:1;flex:none}
 .ach .ach-name{font-size:15px;font-weight:700;line-height:1.2}
 .ach .ach-date{font-size:12px;color:var(--dim);margin-top:3px}
 .ach.locked{opacity:.35}
-.ach.locked .ach-ico{filter:grayscale(1)}
 
 /* crosshair preview */
 .cross-section h2{font-size:20px;font-weight:800;margin-bottom:14px}
@@ -114,13 +112,11 @@ img{display:block;max-width:100%}
 
   <!-- STATE: LOADING -->
   <div class="state" id="stateLoading">
-    <div class="ico">⏳</div>
     <h2>Загрузка…</h2>
   </div>
 
   <!-- STATE: NOT FOUND -->
   <div class="state" id="stateNotFound" style="display:none">
-    <div class="ico">🔍</div>
     <h2>Профиль не найден</h2>
     <p>Игрок <b id="nfName"></b> не зарегистрирован в Niksos или страница недоступна.</p>
     <a class="btn" href="index.html">На главную</a>
@@ -128,7 +124,6 @@ img{display:block;max-width:100%}
 
   <!-- STATE: NO NICK -->
   <div class="state" id="stateNoNick" style="display:none">
-    <div class="ico">👤</div>
     <h2>Введи ник</h2>
     <p>Перейди по ссылке вида <code>/u/[ник]</code> или найди игрока ниже</p>
     <input type="text" id="nickInput" placeholder="Никнейм…" autocomplete="off" spellcheck="false">
@@ -158,25 +153,24 @@ img{display:block;max-width:100%}
     <div class="stats-grid">
       <div class="stat-card">
         <div class="val yellow" id="sHours">0</div>
-        <div class="lbl">⏱ Часов</div>
+        <div class="lbl">Часов</div>
       </div>
       <div class="stat-card">
         <div class="val green" id="sKills">0</div>
-        <div class="lbl">⚔️ Убийств</div>
+        <div class="lbl">Убийств</div>
       </div>
       <div class="stat-card">
         <div class="val" id="sDeaths">0</div>
-        <div class="lbl">💀 Смертей</div>
+        <div class="lbl">Смертей</div>
       </div>
       <div class="stat-card">
         <div class="val" id="sSessions">0</div>
-        <div class="lbl">🎮 Сессий</div>
+        <div class="lbl">Сессий</div>
       </div>
     </div>
 
     <!-- Fav server -->
     <div class="fav-server" id="favServer" style="display:none">
-      <div class="ico" id="favIco">🌍</div>
       <div>
         <div class="lbl">Любимый сервер</div>
         <div class="name" id="favName">—</div>
@@ -185,13 +179,13 @@ img{display:block;max-width:100%}
 
     <!-- Achievements -->
     <div class="ach-section">
-      <h2>🏆 Достижения <span id="achCount" style="color:var(--muted);font-weight:400;font-size:14px"></span></h2>
+      <h2>Достижения <span id="achCount" style="color:var(--muted);font-weight:400;font-size:14px"></span></h2>
       <div class="ach-grid" id="achGrid"></div>
     </div>
 
     <!-- Crosshair -->
     <div class="cross-section" id="crossSection" style="display:none">
-      <h2>🎯 Кастомный прицел</h2>
+      <h2>Кастомный прицел</h2>
       <div class="cross-box">
         <canvas id="crossCanvas" width="128" height="128" style="width:128px;height:128px"></canvas>
       </div>
@@ -200,7 +194,7 @@ img{display:block;max-width:100%}
     <!-- Share -->
     <div class="share-row">
       <span>Поделиться профилем</span>
-      <button class="share-btn" onclick="copyLink()">🔗 Скопировать ссылку</button>
+      <button class="share-btn" onclick="copyLink()">Скопировать ссылку</button>
     </div>
 
   </div><!-- /profile -->
@@ -213,58 +207,58 @@ img{display:block;max-width:100%}
 // ── Справочник достижений ──
 const ACH_META = {
   // ── PvP ──
-  first_blood: { name: 'Первая кровь',   ico: '🩸', cat: 'PvP', desc: '1+ убийство' },
-  pvp_10:      { name: 'Головорез',      ico: '🗡️', cat: 'PvP', desc: '10+ убийств' },
-  pvp_50:      { name: 'Боец',           ico: '⚔️', cat: 'PvP', desc: '50+ убийств' },
-  pvp_100:     { name: 'Дуэлянт',        ico: '🤺', cat: 'PvP', desc: '100+ убийств' },
-  pvp_250:     { name: 'Наёмник',        ico: '🏹', cat: 'PvP', desc: '250+ убийств' },
-  pvp_500:     { name: 'Гладиатор',      ico: '🛡️', cat: 'PvP', desc: '500+ убийств' },
-  killer:      { name: 'Убийца',         ico: '⚔️', cat: 'PvP', desc: '1000+ убийств' },
-  pvp_2500:    { name: 'Полководец',     ico: '👑', cat: 'PvP', desc: '2500+ убийств' },
-  pvp_5000:    { name: 'Легенда PvP',    ico: '💀', cat: 'PvP', desc: '5000+ убийств' },
-  pvp_10000:   { name: 'Истребитель',    ico: '☠️', cat: 'PvP', desc: '10000+ убийств' },
-  kd_1:        { name: 'В плюсе',        ico: '📈', cat: 'PvP', desc: 'K/D ≥ 1 при 50+ убийствах' },
-  kd_2:        { name: 'Хищник',         ico: '🐺', cat: 'PvP', desc: 'K/D ≥ 2 при 100+ убийствах' },
-  kd_3:        { name: 'Доминатор',      ico: '🦅', cat: 'PvP', desc: 'K/D ≥ 3 при 200+ убийствах' },
-  kd_5:        { name: 'Неудержимый',    ico: '🔥', cat: 'PvP', desc: 'K/D ≥ 5 при 500+ убийствах' },
+  first_blood: { name: 'Первая кровь', cat: 'PvP', desc: '1+ убийство' },
+  pvp_10:      { name: 'Головорез', cat: 'PvP', desc: '10+ убийств' },
+  pvp_50:      { name: 'Боец', cat: 'PvP', desc: '50+ убийств' },
+  pvp_100:     { name: 'Дуэлянт', cat: 'PvP', desc: '100+ убийств' },
+  pvp_250:     { name: 'Наёмник', cat: 'PvP', desc: '250+ убийств' },
+  pvp_500:     { name: 'Гладиатор', cat: 'PvP', desc: '500+ убийств' },
+  killer:      { name: 'Убийца', cat: 'PvP', desc: '1000+ убийств' },
+  pvp_2500:    { name: 'Полководец', cat: 'PvP', desc: '2500+ убийств' },
+  pvp_5000:    { name: 'Легенда PvP', cat: 'PvP', desc: '5000+ убийств' },
+  pvp_10000:   { name: 'Истребитель', cat: 'PvP', desc: '10000+ убийств' },
+  kd_1:        { name: 'В плюсе', cat: 'PvP', desc: 'K/D ≥ 1 при 50+ убийствах' },
+  kd_2:        { name: 'Хищник', cat: 'PvP', desc: 'K/D ≥ 2 при 100+ убийствах' },
+  kd_3:        { name: 'Доминатор', cat: 'PvP', desc: 'K/D ≥ 3 при 200+ убийствах' },
+  kd_5:        { name: 'Неудержимый', cat: 'PvP', desc: 'K/D ≥ 5 при 500+ убийствах' },
   // ── PvE ──
-  blocks_100:  { name: 'Камнелом',       ico: '🪨', cat: 'PvE', desc: '100+ блоков сломано' },
-  blocks_1k:   { name: 'Землекоп',       ico: '⛏️', cat: 'PvE', desc: '1 000+ блоков' },
-  blocks_10k:  { name: 'Шахтёр-стажёр',  ico: '⛏', cat: 'PvE', desc: '10 000+ блоков' },
-  blocks_50k:  { name: 'Рудокоп',        ico: '💎', cat: 'PvE', desc: '50 000+ блоков' },
-  miner:       { name: 'Шахтёр',         ico: '⛏️', cat: 'PvE', desc: '100 000+ сломанных блоков' },
-  blocks_500k: { name: 'Горный король',  ico: '⛰️', cat: 'PvE', desc: '500 000+ блоков' },
-  blocks_1m:   { name: 'Покоритель недр', ico: '🌋', cat: 'PvE', desc: '1 000 000+ блоков' },
-  blocks_5m:   { name: 'Властелин глубин', ico: '🕳️', cat: 'PvE', desc: '5 000 000+ блоков' },
-  death_10:    { name: 'Неуклюжий',      ico: '🤕', cat: 'PvE', desc: '10+ смертей' },
-  death_50:    { name: 'Частый гость',   ico: '⚰️', cat: 'PvE', desc: '50+ смертей' },
-  death_500:   { name: 'Вечный путник',  ico: '👻', cat: 'PvE', desc: '500+ смертей' },
-  death_1000:  { name: 'Тысяча жизней',  ico: '💫', cat: 'PvE', desc: '1000+ смертей' },
+  blocks_100:  { name: 'Камнелом', cat: 'PvE', desc: '100+ блоков сломано' },
+  blocks_1k:   { name: 'Землекоп', cat: 'PvE', desc: '1 000+ блоков' },
+  blocks_10k:  { name: 'Шахтёр-стажёр', cat: 'PvE', desc: '10 000+ блоков' },
+  blocks_50k:  { name: 'Рудокоп', cat: 'PvE', desc: '50 000+ блоков' },
+  miner:       { name: 'Шахтёр', cat: 'PvE', desc: '100 000+ сломанных блоков' },
+  blocks_500k: { name: 'Горный король', cat: 'PvE', desc: '500 000+ блоков' },
+  blocks_1m:   { name: 'Покоритель недр', cat: 'PvE', desc: '1 000 000+ блоков' },
+  blocks_5m:   { name: 'Властелин глубин', cat: 'PvE', desc: '5 000 000+ блоков' },
+  death_10:    { name: 'Неуклюжий', cat: 'PvE', desc: '10+ смертей' },
+  death_50:    { name: 'Частый гость', cat: 'PvE', desc: '50+ смертей' },
+  death_500:   { name: 'Вечный путник', cat: 'PvE', desc: '500+ смертей' },
+  death_1000:  { name: 'Тысяча жизней', cat: 'PvE', desc: '1000+ смертей' },
   // ── Активность ──
-  true_adam:   { name: 'Тру Адам',       ico: '🌱', cat: 'Активность', desc: 'Первый запуск клиента' },
-  session_10:  { name: 'Заглянул',       ico: '👋', cat: 'Активность', desc: '10+ игровых сессий' },
-  regular:     { name: 'Постоянный',     ico: '🔥', cat: 'Активность', desc: '30+ игровых сессий' },
-  session_100: { name: 'Завсегдатай',    ico: '🏠', cat: 'Активность', desc: '100+ игровых сессий' },
-  session_500: { name: 'Долгожитель',    ico: '🕰️', cat: 'Активность', desc: '500+ игровых сессий' },
-  hours_1:     { name: 'Первый час',     ico: '⏱️', cat: 'Активность', desc: '1+ час в клиенте' },
-  hours_10:    { name: 'Втянулся',       ico: '🕙', cat: 'Активность', desc: '10+ часов в клиенте' },
-  hours_100:   { name: 'Опытный',        ico: '📚', cat: 'Активность', desc: '100+ часов в клиенте' },
-  veteran:     { name: 'Ветеран',        ico: '🛡️', cat: 'Активность', desc: '500+ часов в клиенте' },
-  hours_1000:  { name: 'Легенда времени', ico: '⏳', cat: 'Активность', desc: '1000+ часов в клиенте' },
-  hours_2500:  { name: 'Хранитель времени', ico: '🌌', cat: 'Активность', desc: '2500+ часов в клиенте' },
-  afk_master:  { name: 'АФК-чел',        ico: '💤', cat: 'Активность', desc: '100+ часов, меньше 50 убийств' },
+  true_adam:   { name: 'Тру Адам', cat: 'Активность', desc: 'Первый запуск клиента' },
+  session_10:  { name: 'Заглянул', cat: 'Активность', desc: '10+ игровых сессий' },
+  regular:     { name: 'Постоянный', cat: 'Активность', desc: '30+ игровых сессий' },
+  session_100: { name: 'Завсегдатай', cat: 'Активность', desc: '100+ игровых сессий' },
+  session_500: { name: 'Долгожитель', cat: 'Активность', desc: '500+ игровых сессий' },
+  hours_1:     { name: 'Первый час', cat: 'Активность', desc: '1+ час в клиенте' },
+  hours_10:    { name: 'Втянулся', cat: 'Активность', desc: '10+ часов в клиенте' },
+  hours_100:   { name: 'Опытный', cat: 'Активность', desc: '100+ часов в клиенте' },
+  veteran:     { name: 'Ветеран', cat: 'Активность', desc: '500+ часов в клиенте' },
+  hours_1000:  { name: 'Легенда времени', cat: 'Активность', desc: '1000+ часов в клиенте' },
+  hours_2500:  { name: 'Хранитель времени', cat: 'Активность', desc: '2500+ часов в клиенте' },
+  afk_master:  { name: 'АФК-чел', cat: 'Активность', desc: '100+ часов, меньше 50 убийств' },
   // ── Серверы ──
-  funtime_50:  { name: 'FunTime-новичок', ico: '🎪', cat: 'Серверы', desc: '50+ часов на FunTime' },
-  funtime_fan: { name: 'FunTime-фанат',  ico: '🎪', cat: 'Серверы', desc: '200+ часов на FunTime' },
-  funtime_500: { name: 'FunTime-легенда', ico: '🎠', cat: 'Серверы', desc: '500+ часов на FunTime' },
-  holyworld_50:  { name: 'HolyWorld-новобранец', ico: '🧭', cat: 'Серверы', desc: '50+ часов на HolyWorld' },
-  holyworld_200: { name: 'Ветеран HolyWorld', ico: '🛡️', cat: 'Серверы', desc: '200+ часов на HolyWorld' },
-  reallyworld_50:  { name: 'ReallyWorld-житель', ico: '🌿', cat: 'Серверы', desc: '50+ часов на ReallyWorld' },
-  reallyworld_200: { name: 'Старожил ReallyWorld', ico: '🏡', cat: 'Серверы', desc: '200+ часов на ReallyWorld' },
-  other_50:    { name: 'Искатель приключений', ico: '🗺️', cat: 'Серверы', desc: '50+ часов на других серверах' },
-  other_200:   { name: 'Путешественник', ico: '🌍', cat: 'Серверы', desc: '200+ часов на других серверах' },
-  traveler:    { name: 'Полиглот серверов', ico: '🧳', cat: 'Серверы', desc: 'Поиграл на FunTime, HolyWorld и ReallyWorld' },
-  polyglot:    { name: 'Всеяден',        ico: '🏆', cat: 'Серверы', desc: 'По 50+ часов на FunTime, HolyWorld и ReallyWorld' },
+  funtime_50:  { name: 'FunTime-новичок', cat: 'Серверы', desc: '50+ часов на FunTime' },
+  funtime_fan: { name: 'FunTime-фанат', cat: 'Серверы', desc: '200+ часов на FunTime' },
+  funtime_500: { name: 'FunTime-легенда', cat: 'Серверы', desc: '500+ часов на FunTime' },
+  holyworld_50:  { name: 'HolyWorld-новобранец', cat: 'Серверы', desc: '50+ часов на HolyWorld' },
+  holyworld_200: { name: 'Ветеран HolyWorld', cat: 'Серверы', desc: '200+ часов на HolyWorld' },
+  reallyworld_50:  { name: 'ReallyWorld-житель', cat: 'Серверы', desc: '50+ часов на ReallyWorld' },
+  reallyworld_200: { name: 'Старожил ReallyWorld', cat: 'Серверы', desc: '200+ часов на ReallyWorld' },
+  other_50:    { name: 'Искатель приключений', cat: 'Серверы', desc: '50+ часов на других серверах' },
+  other_200:   { name: 'Путешественник', cat: 'Серверы', desc: '200+ часов на других серверах' },
+  traveler:    { name: 'Полиглот серверов', cat: 'Серверы', desc: 'Поиграл на FunTime, HolyWorld и ReallyWorld' },
+  polyglot:    { name: 'Всеяден', cat: 'Серверы', desc: 'По 50+ часов на FunTime, HolyWorld и ReallyWorld' },
 };
 
 // ── Парсинг ника из URL ──
@@ -319,7 +313,6 @@ function absDate(ts) {
   return new Date(ts).toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'});
 }
 
-const SRV_ICO = {FunTime:'🎪',HolyWorld:'⚔️',ReallyWorld:'🌿',Другой:'🌍'};
 
 async function loadProfile(nick) {
   const data = await rpc('niksos_public_profile', { p_name: nick });
@@ -344,11 +337,11 @@ async function loadProfile(nick) {
   document.getElementById('pName').textContent = data.name;
   const roleEl = document.getElementById('pRole');
   if (data.role === 'admin' || data.role === 'owner') {
-    roleEl.textContent = '👑 Администратор'; roleEl.className='badge admin';
+    roleEl.textContent = 'Администратор'; roleEl.className='badge admin';
   } else if (data.role === 'staff') {
-    roleEl.textContent = '🛡 Стафф'; roleEl.className='badge staff';
+    roleEl.textContent = 'Стафф'; roleEl.className='badge staff';
   } else {
-    roleEl.textContent = '🎮 Игрок';
+    roleEl.textContent = 'Игрок';
   }
 
   const lastSeen = relDate(data.last_seen);
@@ -370,7 +363,6 @@ async function loadProfile(nick) {
   if (data.fav_server && data.hours > 0) {
     document.getElementById('favServer').style.display='flex';
     document.getElementById('favName').textContent = data.fav_server;
-    document.getElementById('favIco').textContent = SRV_ICO[data.fav_server] || '🌍';
   }
 
   // Achievements
@@ -398,7 +390,6 @@ async function loadProfile(nick) {
       const el = document.createElement('div');
       el.className = 'ach' + (got ? '' : ' locked');
       el.innerHTML = `
-        <div class="ach-ico">${meta.ico}</div>
         <div>
           <div class="ach-name">${meta.name}</div>
           <div class="ach-date">${got ? (a?.earned ? absDate(a.earned) : 'Получено') : meta.desc}</div>
@@ -433,7 +424,7 @@ function copyLink() {
   navigator.clipboard.writeText(location.href).then(()=>{
     const b = event.target.closest('.share-btn');
     const old = b.textContent;
-    b.textContent='✅ Скопировано!';
+    b.textContent='Скопировано';
     setTimeout(()=>{ b.textContent=old; },2000);
   });
 }
