@@ -4,76 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Игроки — Niksos Client</title>
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.png?v=20">
 <style>
-@font-face{font-family:Inter;src:url(assets/inter-400.ttf) format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/inter-600.ttf) format('truetype');font-weight:600;font-display:swap}
-:root{--bg:#05060a;--text:#f4f5fa;--muted:#98a0b5;--dim:#5d6479;--line:rgba(255,255,255,.075);--indigo:#6366f1;--violet:#8b5cf6;--green:#34d399}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/inter-cyr-400.ttf?v=13) format("truetype");unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/inter-cyr-600.ttf?v=13) format("truetype");unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/inter-400.ttf?v=13) format("truetype")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/inter-600.ttf?v=13) format("truetype")}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(1000px 560px at 88% -12%,rgba(99,102,241,.20),transparent 62%),radial-gradient(760px 520px at -12% 108%,rgba(139,92,246,.14),transparent 62%),var(--bg);color:var(--text);font:14.5px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;color:#f5f5f5;font:15px/1.55 Inter,system-ui,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(70% 45% at 50% -5%,rgba(255,255,255,.07),transparent 70%),
+             linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,
+             linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,#0a0a0a;
+  background-attachment:fixed}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:22px 26px 64px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
-.brand .logo{width:26px;height:26px;border-radius:8px;display:block;flex:0 0 26px;box-shadow:0 6px 18px -6px rgba(0,0,0,.9)}
-.top .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:9px 18px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);white-space:nowrap;transition:.16s}
-.btn:hover{background:rgba(255,255,255,.09)}
-.btn.light{background:#fff;color:#0b0d16;border-color:#fff;box-shadow:0 10px 28px -12px rgba(255,255,255,.45)}
-.btn.primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);border-color:transparent;box-shadow:0 12px 30px -12px rgba(99,102,241,.9)}
-h1{font-size:27px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
-h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:24px 0 12px}
-.muted{color:var(--muted)}.dim{color:var(--dim)}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+::selection{background:#fff;color:#000}
+/* шапка */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .in{max-width:1040px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.02em}
+.brand img{width:24px;height:24px;display:block}
+.top nav{display:flex;gap:22px;margin-right:auto}
+.top nav a{font-size:14px;color:#a3a3a3;font-weight:500}
+.top nav a:hover{color:#fff}
+.mc,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f5f5f5;font-weight:600;font-size:15px;min-height:44px;padding:0 22px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.mc:hover,.btn:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.mc.p,.btn.p{background:#f5f5f5;color:#0a0a0a;border-color:#f5f5f5}
+.mc.p:hover,.btn.p:hover{background:#fff;color:#000;box-shadow:0 10px 30px -12px rgba(255,255,255,.45)}
+.btn.sm{min-height:36px;font-size:13.5px;padding:0 16px}
+.top .mc{min-height:36px;font-size:14px;padding:0 16px}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 24px 70px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:28px 0 14px}
+.muted{color:#a3a3a3}.dim{color:#6e6e6e}
+.card{background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:22px}
 .search{display:flex;gap:10px;margin-bottom:16px}
-.search input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none}
-.search input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
-.pcard{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:13px 14px;cursor:pointer;transition:.15s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.pcard:hover{background:rgba(255,255,255,.05);border-color:rgba(129,140,248,.3);transform:translateY(-1px)}
-.ava{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,#20243a,#12141f);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-weight:700;font-size:15px}
+.search input{flex:1;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 14px;outline:none}
+.search input:focus{border-color:rgba(255,255,255,.4)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pcard{display:flex;gap:12px;align-items:center;background:#111111;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .15s}
+.pcard:hover{border-color:rgba(255,255,255,.24)}
+.ava{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#161616;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-weight:600;font-size:15px}
 .pcard b{display:block;font-size:14.5px}
-.pcard span{font-size:12px;color:var(--muted)}
-.pcard .h{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);line-height:1.3}
+.pcard span{font-size:12.5px;color:#a3a3a3}
+.pcard .h{margin-left:auto;text-align:right;font-size:11.5px;color:#a3a3a3;line-height:1.35}
 .pcard .h b{font-size:14px;color:#fff}
 .prof-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.prof-head .ava{width:56px;height:56px;flex:0 0 56px;font-size:21px}
-.prof-head h1{margin:0;font-size:24px}
-.dot{color:var(--green)}
-.tag{display:inline-block;background:rgba(99,102,241,.12);border:1px solid rgba(129,140,248,.24);border-radius:999px;padding:5px 12px;font-size:12.5px;color:#c7d2fe;margin:10px 0 8px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:16px}
-.stats div{padding:14px 18px 4px;border-left:1px solid var(--line)}
-.stats div:first-child{border-left:0}
-.stats b{display:block;font-size:21px;font-weight:800}
-.stats span{font-size:12px;color:var(--muted)}
+.prof-head .ava{width:54px;height:54px;flex:0 0 54px;font-size:20px}
+.prof-head h1{margin:0;font-size:26px}
+.tag{display:inline-block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:13px;color:#e6e6e6;margin:10px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.07);margin-top:16px}
+.stats div{padding:14px 16px 2px;border-left:1px solid rgba(255,255,255,.07)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:12.5px;color:#a3a3a3}
 .two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
-.kv{display:flex;justify-content:space-between;padding:9px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+.kv{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;border-bottom:1px solid rgba(255,255,255,.07)}
 .kv:last-child{border-bottom:0}
-.kv span{color:var(--muted)}
-.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#6366f1,#a5b4fc)}
-.back{font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:12px;display:inline-block}
+.kv span{color:#a3a3a3}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:4px;background:#f5f5f5}
+.back{font-size:13px;color:#a3a3a3;cursor:pointer;margin-bottom:12px;display:inline-block}
 .back:hover{color:#fff}
-.field input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;margin-bottom:10px}
-.field input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
-.msg{font-size:12.5px;min-height:18px;margin-top:8px;color:var(--muted)}
-.msg.ok{color:var(--green)}.msg.err{color:#fb7185}
+.field input{width:100%;background:#0d0d0d;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;outline:none;margin-bottom:10px}
+.field input:focus{border-color:rgba(255,255,255,.4)}
+.msg{font-size:12.5px;min-height:18px;margin-top:8px;color:#a3a3a3}
+.msg.ok{color:#fff}.msg.err{color:#ff8a8a}
 .hide{display:none!important}
 .cosm{display:flex;gap:12px;align-items:center}
-.cosm .emblem{width:44px;height:44px;border-radius:12px;background:rgba(99,102,241,.12);border:1px solid rgba(129,140,248,.2);display:grid;place-items:center}
-.cosm .emblem img{width:20px;height:20px;object-fit:contain}
-@media(max-width:800px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.cosm .emblem{width:40px;height:40px;border-radius:10px;background:#161616;border:1px solid rgba(255,255,255,.09);display:grid;place-items:center}
+.cosm .emblem img{width:18px;height:18px;object-fit:contain;opacity:.9}
+footer.ft{max-width:1040px;margin:0 auto;padding:24px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;color:#6e6e6e;font-size:13px}
+footer.ft a:hover{color:#fff}
+@media(max-width:800px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.top nav{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div class="brand"><img src="assets/logo.png" class="logo" alt="Niksos"> Niksos</div>
-    <div class="sp"></div>
-    <a class="btn light" href="account.html" id="toCab">В кабинет</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html"><img src="assets/logo-white.svg?v=20" alt="">Niksos</a>
+    <nav>
+      <a href="index.html#features">Функции</a>
+      <a href="index.html#pricing">Цены</a>
+      <a href="index.html#install">Установка</a>
+      <a href="friends.html">Друзья</a>
+      <a href="media.html">Медиа</a>
+      <a href="leaderboard.html">Топ</a>
+      <a href="changelog.html">Обновления</a>
+    </nav>
+    <a class="mc p" href="account.html">В кабинет</a>
   </div>
+</header>
+<div class="wrap">
   <div id="listView">
     <h1>Игроки</h1>
     <p class="muted" style="margin-bottom:16px">Статистика игроков Niksos: часы в игре, убийства, достижения и любимые серверы.</p>
@@ -83,6 +106,7 @@ h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:24px 0 12px}
   </div>
   <div id="profView" class="hide"></div>
 </div>
+<footer class="ft"><span>© Niksos Client · Minecraft 1.21.11</span><span><a href="support.html">Поддержка</a> · <a href="terms.html">Правила</a></span></footer>
 <script src="assets/config.js?v=13"></script>
 <script src="assets/niksos-api.js?v=notices"></script>
 <script>
@@ -108,18 +132,18 @@ function profileHTML(pl){
  const ini=(pl.name||'?').slice(0,1).toUpperCase();const h=Number(pl.hours||0);
  return `<span class="back" id="backBtn">‹ Все игроки</span>
  <div class="card" style="margin-bottom:16px">
-  <div class="prof-head"><span class="ava">${ini}</span><div><h1>${esc(pl.name)}</h1><div class="muted" style="font-size:12.5px"><span class="dot">●</span> Игрок Niksos${pl.since?' · в Niksos с '+esc(pl.since):''}</div></div></div>
+  <div class="prof-head"><span class="ava">${ini}</span><div><h1>${esc(pl.name)}</h1><div class="muted" style="font-size:12.5px">● Игрок Niksos${pl.since?' · в Niksos с '+esc(pl.since):''}</div></div></div>
   ${pl.tag?`<div class="tag">${esc(pl.tag)}</div>`:''}
   ${pl.about?`<p class="muted" style="font-size:13px">${esc(pl.about)}</p>`:''}
   <div class="stats"><div><b>${h}</b><span>часа в игре</span></div><div><b>${pl.ach[0]}/${pl.ach[1]}</b><span>достижений</span></div><div><b>${Number(pl.friends)}</b><span>друзей</span></div><div><b>${Number(pl.subs)}</b><span>подписчиков</span></div></div>
  </div>
  <div class="two"><div>
   <h2>Косметика</h2><div class="card"><div class="cosm"><span class="emblem">${ic('palette')}</span><div><b style="font-size:13.5px">${esc(pl.cosmetic||'—')}</b><div class="muted" style="font-size:12px">Обычная</div></div></div></div>
-  <h2>Статистика <span class="dim" style="font-size:12px;font-weight:400">за всё время</span></h2>
+  <h2>Статистика <span class="dim" style="font-size:13px;font-weight:400">за всё время</span></h2>
   <div class="card"><div class="kv"><span>Убийств игроков</span><b>${Number(pl.kills)}</b></div><div class="kv"><span>Убийств мобов</span><b>${Number(pl.mobKills)}</b></div><div class="kv"><span>Блоков добыто</span><b>${Number(pl.blocks)}</b></div><div class="kv"><span>Любимые серверы</span><b>${esc(pl.server)} ${h} ч</b></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,h*10))}%"></i></div></div>
-  <h2>Достижения <span class="dim" style="font-size:12px;font-weight:400">${pl.ach[0]} из ${pl.ach[1]}</span></h2><div class="card muted" style="font-size:13px">Открыто ${pl.ach[0]} из ${pl.ach[1]} достижений.</div>
+  <h2>Достижения <span class="dim" style="font-size:13px;font-weight:400">${pl.ach[0]} из ${pl.ach[1]}</span></h2><div class="card muted" style="font-size:13.5px">Открыто ${pl.ach[0]} из ${pl.ach[1]} достижений.</div>
  </div><div>
-  <h2>Комментарии</h2><div class="card"><div class="field"><input id="cmt" placeholder="Написать ${esc(pl.name)}..."></div><button class="btn light" id="cmtBtn" style="padding:8px 18px;font-size:13px">Отправить</button><div class="msg" id="cmtMsg"></div><p class="muted" style="margin-top:8px;font-size:13px" id="cmtEmpty">Комментариев пока нет — будь первым.</p></div>
+  <h2>Комментарии</h2><div class="card"><div class="field"><input id="cmt" placeholder="Написать ${esc(pl.name)}..."></div><button class="btn p sm" id="cmtBtn">Отправить</button><div class="msg" id="cmtMsg"></div><p class="muted" style="margin-top:10px;font-size:13px" id="cmtEmpty">Комментариев пока нет — будь первым.</p></div>
  </div></div>`;
 }
 function openPlayer(name){
