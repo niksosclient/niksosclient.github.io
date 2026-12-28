@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игроки — Niksos Client</title>
+<link rel="icon" href="assets/favicon.png?v=20">
+<style>
+:root{--bg:#0a0a0b;--panel:#121214;--panel2:#17181b;--panel3:#1d1e22;--line:rgba(255,255,255,.08);--text:#f2f3f5;--muted:rgba(255,255,255,.6);--dim:rgba(255,255,255,.4);--blue:#4d6bfe;--green:#3ddc84;--violet:#a77bff;--gold:#f5c451}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 26px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px}
+.brand .logo{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(135deg,#6c8bff,#3b57e8);font-size:12px}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--panel2);white-space:nowrap}
+.btn:hover{background:var(--panel3)}
+.btn.light{background:#fff;color:#111;border-color:#fff}
+h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+h2{font-size:18px;font-weight:700;margin:22px 0 12px}
+.muted{color:var(--muted)}.dim{color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.search{display:flex;gap:10px;margin-bottom:16px}
+.search input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none}
+.search input:focus{border-color:var(--blue)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pcard{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.15s}
+.pcard:hover{background:var(--panel2);border-color:rgba(255,255,255,.16)}
+.ava{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,#39435f,#1e2436);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:15px}
+.pcard b{display:block;font-size:14.5px}
+.pcard span{font-size:12px;color:var(--muted)}
+.pcard .h{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.pcard .h b{font-size:14px;color:#fff}
+.prof-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.prof-head .ava{width:54px;height:54px;font-size:20px}
+.prof-head h1{margin:0;font-size:24px}
+.dot{color:var(--green)}
+.tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);margin:10px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:16px}
+.stats div{padding:14px 18px 4px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-size:21px;font-weight:800}
+.stats span{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+.kv{display:flex;justify-content:space-between;padding:9px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#6c8bff,#b7c4ff)}
+.back{font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:12px;display:inline-block}
+.back:hover{color:#fff}
+.field input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;margin-bottom:10px}
+.msg{font-size:12.5px;min-height:18px;margin-top:8px;color:var(--muted)}
+.msg.ok{color:var(--green)}.msg.err{color:#ff7a7a}
+.hide{display:none!important}
+@media(max-width:800px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="logo">✦</span> Niksos</div>
+    <div class="sp"></div>
+    <a class="btn light" href="account.html" id="toCab">В кабинет</a>
+  </div>
+  <div id="listView">
+    <h1>Игроки</h1>
+    <p class="muted" style="margin-bottom:16px">Статистика игроков Niksos: часы в игре, убийства, достижения и любимые серверы.</p>
+    <div class="search"><input id="q" placeholder="Поиск игрока по нику…"></div>
+    <div class="grid" id="list"><div class="card muted" style="grid-column:1/-1">Загрузка игроков…</div></div>
+    <div class="msg" id="listMsg"></div>
+  </div>
+  <div id="profView" class="hide"></div>
+</div>
+<script src="assets/config.js?v=13"></script>
+<script src="assets/niksos-api.js?v=notices"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO=[{name:'skyn1x',hours:2,kills:0,mobKills:0,blocks:0,friends:0,subs:0,ach:[3,56],since:'октября 2026',tag:'делаю niksos visuals',about:'создатель niksos visuals',server:'singleplayer',cosmetic:'Tykvennaya Konfetka'},{name:'Fluger',hours:148,kills:312,mobKills:4410,blocks:184200,friends:12,subs:47,ach:[19,56],since:'2025',tag:'PvP',about:'анархии FunTime и ReallyWorld',server:'FunTime',cosmetic:'Вороний вихрь'},{name:'Pioner',hours:96,kills:88,mobKills:2300,blocks:65200,friends:5,subs:12,ach:[11,56],since:'2025',tag:'выживание',about:'',server:'ReallyWorld',cosmetic:'Логотипы'}];
+let PLAYERS=[];
+function norm(p){
+ const n=p.name||p.nick||p.login||'—';
+ return {name:n,hours:Number(p.hours??p.playtime??p.play_time??0)||0,kills:Number(p.kills??p.player_kills??0)||0,mobKills:Number(p.mobKills??p.mob_kills??p.mobs??0)||0,
+  blocks:Number(p.blocks??p.blocks_mined??0)||0,friends:Number(p.friends??0)||0,subs:Number(p.subs??p.subscribers??0)||0,
+  ach:Array.isArray(p.ach)?p.ach:[Number(p.ach_done??p.achievements??0)||0,Number(p.ach_total??56)||56],
+  since:p.since||p.created||p.reg||'',tag:p.tag||p.status||'',about:p.about||p.bio||'',server:p.favServer||p.fav_server||p.server||'singleplayer',cosmetic:p.cosmetic||'—'};
+}
+function statsOf(pl){return {kills:pl.kills,mobKills:pl.mobKills,blocks:pl.blocks,favServer:pl.server,hours:pl.hours};}
+function renderList(){
+ const q=($('#q').value||'').trim().toLowerCase();const arr=PLAYERS.filter(p=>!q||p.name.toLowerCase().includes(q));
+ if(!arr.length){$('#list').innerHTML='<div class="card muted" style="grid-column:1/-1">Игроки не найдены.</div>';return}
+ $('#list').innerHTML=arr.map(p=>`<div class="pcard" data-n="${esc(p.name)}"><span class="ava">${esc(p.name.slice(0,1).toUpperCase())}</span><div><b>${esc(p.name)}</b><span>${Number(p.hours)} ч · ${Number(p.kills)} убийств</span></div><div class="h"><b>${p.ach[0]}/${p.ach[1]}</b><br>достижений</div></div>`).join('');
+ $('#list').querySelectorAll('.pcard').forEach(c=>c.onclick=()=>openPlayer(c.dataset.n));
+}
+function profileHTML(pl){
+ const ini=(pl.name||'?').slice(0,1).toUpperCase();const h=Number(pl.hours||0);
+ return `<span class="back" id="backBtn">‹ Все игроки</span>
+ <div class="card" style="margin-bottom:16px">
+  <div class="prof-head"><span class="ava">${ini}</span><div><h1>${esc(pl.name)}</h1><div class="muted" style="font-size:12.5px"><span class="dot">●</span> Игрок Niksos${pl.since?' · в Niksos с '+esc(pl.since):''}</div></div></div>
+  ${pl.tag?`<div class="tag">${esc(pl.tag)}</div>`:''}
+  ${pl.about?`<p class="muted" style="font-size:13px">${esc(pl.about)}</p>`:''}
+  <div class="stats"><div><b>${h}</b><span>часа в игре</span></div><div><b>${pl.ach[0]}/${pl.ach[1]}</b><span>достижений</span></div><div><b>${Number(pl.friends)}</b><span>друзей</span></div><div><b>${Number(pl.subs)}</b><span>подписчиков</span></div></div>
+ </div>
+ <div class="two"><div>
+  <h2>Косметика</h2><div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="ava">🎁</span><div><b style="font-size:13.5px">${esc(pl.cosmetic||'—')}</b><div class="muted" style="font-size:12px">Обычная</div></div></div></div>
+  <h2>Статистика <span class="dim" style="font-size:12px;font-weight:400">за всё время</span></h2>
+  <div class="card"><div class="kv"><span>Убийств игроков</span><b>${Number(pl.kills)}</b></div><div class="kv"><span>Убийств мобов</span><b>${Number(pl.mobKills)}</b></div><div class="kv"><span>Блоков добыто</span><b>${Number(pl.blocks)}</b></div><div class="kv"><span>Любимые серверы</span><b>${esc(pl.server)} ${h} ч</b></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,h*10))}%"></i></div></div>
+  <h2>Достижения <span class="dim" style="font-size:12px;font-weight:400">${pl.ach[0]} из ${pl.ach[1]}</span></h2><div class="card muted" style="font-size:13px">Открыто ${pl.ach[0]} из ${pl.ach[1]} достижений.</div>
+ </div><div>
+  <h2>Комментарии</h2><div class="card"><div class="field"><input id="cmt" placeholder="Написать ${esc(pl.name)}..."></div><button class="btn light" id="cmtBtn" style="padding:8px 18px;font-size:13px">Отправить</button><div class="msg" id="cmtMsg"></div><p class="muted" style="margin-top:8px;font-size:13px" id="cmtEmpty">Комментариев пока нет — будь первым.</p></div>
+ </div></div>`;
+}
+function openPlayer(name){
+ const pl=PLAYERS.find(p=>p.name===name)||norm({name});
+ $('#listView').classList.add('hide');$('#profView').classList.remove('hide');
+ $('#profView').innerHTML=profileHTML(pl);window.scrollTo(0,0);
+ $('#backBtn').onclick=()=>{location.hash='';showList()};
+ $('#cmtBtn').onclick=()=>{const t=$('#cmt').value.trim();const m=$('#cmtMsg');if(t.length<2){m.className='msg err';m.textContent='Слишком короткий комментарий';return}m.className='msg ok';m.textContent='Комментарий добавлен';$('#cmtEmpty').textContent='Комментарий: '+t;$('#cmt').value=''};
+ history.replaceState(null,'','#u='+encodeURIComponent(name));
+}
+function showList(){$('#profView').classList.add('hide');$('#listView').classList.remove('hide');history.replaceState(null,'',location.pathname+location.search)}
+$('#q').oninput=renderList;
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#u=(.+)$/);if(m){const n=decodeURIComponent(m[1]);openPlayer(n)}else showList()});
+(async function(){
+ const demo=new URLSearchParams(location.search).has('demo');
+ let raw=null;
+ if(!demo && window.NiksosApi && NiksosApi.leaderboard){ raw=await NiksosApi.leaderboard().catch(()=>null); }
+ if(!raw) raw=demo?DEMO:null;
+ if(!raw){ raw=[]; }
+ let arr=Array.isArray(raw)?raw:(raw.players||raw.rows||raw.users||raw.data||[]);
+ if(!arr.length && !demo){
+  // без API показываем демо-состав, чтобы страница не была пустой
+  arr=DEMO;
+ }
+ PLAYERS=arr.map(norm);
+ renderList();
+ const m=location.hash.match(/^#u=(.+)$/);if(m)openPlayer(decodeURIComponent(m[1]));
+})();
+})();
+</script>
+</body>
+</html>
