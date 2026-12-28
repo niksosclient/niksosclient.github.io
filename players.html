@@ -4,42 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Игроки — Niksos Client</title>
-<link rel="icon" href="assets/favicon.png?v=20">
+<link rel="icon" href="assets/favicon.png">
 <style>
-:root{--bg:#0a0a0b;--panel:#121214;--panel2:#17181b;--panel3:#1d1e22;--line:rgba(255,255,255,.08);--text:#f2f3f5;--muted:rgba(255,255,255,.6);--dim:rgba(255,255,255,.4);--blue:#4d6bfe;--green:#3ddc84;--violet:#a77bff;--gold:#f5c451}
+@font-face{font-family:Inter;src:url(assets/inter-400.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/inter-600.ttf) format('truetype');font-weight:600;font-display:swap}
+:root{--bg:#05060a;--text:#f4f5fa;--muted:#98a0b5;--dim:#5d6479;--line:rgba(255,255,255,.075);--indigo:#6366f1;--violet:#8b5cf6;--green:#34d399}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(1000px 560px at 88% -12%,rgba(99,102,241,.20),transparent 62%),radial-gradient(760px 520px at -12% 108%,rgba(139,92,246,.14),transparent 62%),var(--bg);color:var(--text);font:14.5px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
-.wrap{max-width:1060px;margin:0 auto;padding:20px 26px 60px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px}
-.brand .logo{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:linear-gradient(135deg,#6c8bff,#3b57e8);font-size:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 26px 64px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.brand .logo{width:26px;height:26px;border-radius:8px;display:block;flex:0 0 26px;box-shadow:0 6px 18px -6px rgba(0,0,0,.9)}
 .top .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--panel2);white-space:nowrap}
-.btn:hover{background:var(--panel3)}
-.btn.light{background:#fff;color:#111;border-color:#fff}
-h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
-h2{font-size:18px;font-weight:700;margin:22px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:9px 18px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);white-space:nowrap;transition:.16s}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn.light{background:#fff;color:#0b0d16;border-color:#fff;box-shadow:0 10px 28px -12px rgba(255,255,255,.45)}
+.btn.primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);border-color:transparent;box-shadow:0 12px 30px -12px rgba(99,102,241,.9)}
+h1{font-size:27px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:24px 0 12px}
 .muted{color:var(--muted)}.dim{color:var(--dim)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
 .search{display:flex;gap:10px;margin-bottom:16px}
-.search input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none}
-.search input:focus{border-color:var(--blue)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.pcard{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;transition:.15s}
-.pcard:hover{background:var(--panel2);border-color:rgba(255,255,255,.16)}
-.ava{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,#39435f,#1e2436);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:15px}
+.search input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none}
+.search input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+.pcard{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:16px;padding:13px 14px;cursor:pointer;transition:.15s;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.pcard:hover{background:rgba(255,255,255,.05);border-color:rgba(129,140,248,.3);transform:translateY(-1px)}
+.ava{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,#20243a,#12141f);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-weight:700;font-size:15px}
 .pcard b{display:block;font-size:14.5px}
 .pcard span{font-size:12px;color:var(--muted)}
-.pcard .h{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.pcard .h{margin-left:auto;text-align:right;font-size:11px;color:var(--muted);line-height:1.3}
 .pcard .h b{font-size:14px;color:#fff}
 .prof-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.prof-head .ava{width:54px;height:54px;font-size:20px}
+.prof-head .ava{width:56px;height:56px;flex:0 0 56px;font-size:21px}
 .prof-head h1{margin:0;font-size:24px}
 .dot{color:var(--green)}
-.tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--muted);margin:10px 0 8px}
+.tag{display:inline-block;background:rgba(99,102,241,.12);border:1px solid rgba(129,140,248,.24);border-radius:999px;padding:5px 12px;font-size:12.5px;color:#c7d2fe;margin:10px 0 8px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:16px}
 .stats div{padding:14px 18px 4px;border-left:1px solid var(--line)}
 .stats div:first-child{border-left:0}
@@ -49,21 +52,25 @@ h2{font-size:18px;font-weight:700;margin:22px 0 12px}
 .kv{display:flex;justify-content:space-between;padding:9px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}
 .kv span{color:var(--muted)}
-.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#6c8bff,#b7c4ff)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#6366f1,#a5b4fc)}
 .back{font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:12px;display:inline-block}
 .back:hover{color:#fff}
-.field input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;margin-bottom:10px}
+.field input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;margin-bottom:10px}
+.field input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
 .msg{font-size:12.5px;min-height:18px;margin-top:8px;color:var(--muted)}
-.msg.ok{color:var(--green)}.msg.err{color:#ff7a7a}
+.msg.ok{color:var(--green)}.msg.err{color:#fb7185}
 .hide{display:none!important}
+.cosm{display:flex;gap:12px;align-items:center}
+.cosm .emblem{width:44px;height:44px;border-radius:12px;background:rgba(99,102,241,.12);border:1px solid rgba(129,140,248,.2);display:grid;place-items:center}
+.cosm .emblem img{width:20px;height:20px;object-fit:contain}
 @media(max-width:800px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand"><span class="logo">✦</span> Niksos</div>
+    <div class="brand"><img src="assets/logo.png" class="logo" alt="Niksos"> Niksos</div>
     <div class="sp"></div>
     <a class="btn light" href="account.html" id="toCab">В кабинет</a>
   </div>
@@ -81,6 +88,7 @@ h2{font-size:18px;font-weight:700;margin:22px 0 12px}
 <script>
 (function(){
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,cls)=>'<img class="'+(cls||'ico')+'" src="assets/icons/'+n+'.png" alt="">';
 const DEMO=[{name:'skyn1x',hours:2,kills:0,mobKills:0,blocks:0,friends:0,subs:0,ach:[3,56],since:'октября 2026',tag:'делаю niksos visuals',about:'создатель niksos visuals',server:'singleplayer',cosmetic:'Tykvennaya Konfetka'},{name:'Fluger',hours:148,kills:312,mobKills:4410,blocks:184200,friends:12,subs:47,ach:[19,56],since:'2025',tag:'PvP',about:'анархии FunTime и ReallyWorld',server:'FunTime',cosmetic:'Вороний вихрь'},{name:'Pioner',hours:96,kills:88,mobKills:2300,blocks:65200,friends:5,subs:12,ach:[11,56],since:'2025',tag:'выживание',about:'',server:'ReallyWorld',cosmetic:'Логотипы'}];
 let PLAYERS=[];
 function norm(p){
@@ -90,7 +98,6 @@ function norm(p){
   ach:Array.isArray(p.ach)?p.ach:[Number(p.ach_done??p.achievements??0)||0,Number(p.ach_total??56)||56],
   since:p.since||p.created||p.reg||'',tag:p.tag||p.status||'',about:p.about||p.bio||'',server:p.favServer||p.fav_server||p.server||'singleplayer',cosmetic:p.cosmetic||'—'};
 }
-function statsOf(pl){return {kills:pl.kills,mobKills:pl.mobKills,blocks:pl.blocks,favServer:pl.server,hours:pl.hours};}
 function renderList(){
  const q=($('#q').value||'').trim().toLowerCase();const arr=PLAYERS.filter(p=>!q||p.name.toLowerCase().includes(q));
  if(!arr.length){$('#list').innerHTML='<div class="card muted" style="grid-column:1/-1">Игроки не найдены.</div>';return}
@@ -107,7 +114,7 @@ function profileHTML(pl){
   <div class="stats"><div><b>${h}</b><span>часа в игре</span></div><div><b>${pl.ach[0]}/${pl.ach[1]}</b><span>достижений</span></div><div><b>${Number(pl.friends)}</b><span>друзей</span></div><div><b>${Number(pl.subs)}</b><span>подписчиков</span></div></div>
  </div>
  <div class="two"><div>
-  <h2>Косметика</h2><div class="card"><div style="display:flex;gap:12px;align-items:center"><span class="ava">🎁</span><div><b style="font-size:13.5px">${esc(pl.cosmetic||'—')}</b><div class="muted" style="font-size:12px">Обычная</div></div></div></div>
+  <h2>Косметика</h2><div class="card"><div class="cosm"><span class="emblem">${ic('palette')}</span><div><b style="font-size:13.5px">${esc(pl.cosmetic||'—')}</b><div class="muted" style="font-size:12px">Обычная</div></div></div></div>
   <h2>Статистика <span class="dim" style="font-size:12px;font-weight:400">за всё время</span></h2>
   <div class="card"><div class="kv"><span>Убийств игроков</span><b>${Number(pl.kills)}</b></div><div class="kv"><span>Убийств мобов</span><b>${Number(pl.mobKills)}</b></div><div class="kv"><span>Блоков добыто</span><b>${Number(pl.blocks)}</b></div><div class="kv"><span>Любимые серверы</span><b>${esc(pl.server)} ${h} ч</b></div><div class="bar"><i style="width:${Math.min(100,Math.max(4,h*10))}%"></i></div></div>
   <h2>Достижения <span class="dim" style="font-size:12px;font-weight:400">${pl.ach[0]} из ${pl.ach[1]}</span></h2><div class="card muted" style="font-size:13px">Открыто ${pl.ach[0]} из ${pl.ach[1]} достижений.</div>
@@ -133,10 +140,7 @@ window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#u=(.+)$
  if(!raw) raw=demo?DEMO:null;
  if(!raw){ raw=[]; }
  let arr=Array.isArray(raw)?raw:(raw.players||raw.rows||raw.users||raw.data||[]);
- if(!arr.length && !demo){
-  // без API показываем демо-состав, чтобы страница не была пустой
-  arr=DEMO;
- }
+ if(!arr.length && !demo){ arr=DEMO; }
  PLAYERS=arr.map(norm);
  renderList();
  const m=location.hash.match(/^#u=(.+)$/);if(m)openPlayer(decodeURIComponent(m[1]));
