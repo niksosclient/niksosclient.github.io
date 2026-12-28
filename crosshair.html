@@ -337,9 +337,15 @@ function toast(msg, ok=true) {
 async function saveCrosshair() {
   const btn=document.getElementById('btnSave');
   const note=document.getElementById('saveNote');
-  // Получаем сессию из localStorage (кабинет)
-  const name=localStorage.getItem('niksos_name');
-  const hash=localStorage.getItem('niksos_hash');
+  // Сессия кабинета: sessionStorage niksos {name, hash}; старые ключи localStorage — как запасной вариант
+  let name=localStorage.getItem('niksos_name');
+  let hash=localStorage.getItem('niksos_hash');
+  if(!name||!hash){
+    try{
+      const s=JSON.parse(sessionStorage.getItem('niksos')||'null');
+      if(s){ name=s.name; hash=s.hash; }
+    }catch(e){}
+  }
   if(!name||!hash){
     note.textContent='Войди в кабинет, чтобы сохранить.';
     toast('Нужен вход в кабинет', false);

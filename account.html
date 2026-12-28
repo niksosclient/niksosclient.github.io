@@ -159,28 +159,38 @@
         <button id="settings-tab-security" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-security" tabindex="-1" data-settings-tab="security">Безопасность</button>
         <button id="settings-tab-hwid" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-hwid" tabindex="-1" data-settings-tab="hwid">HWID</button>
         <button id="settings-tab-integrations" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-integrations" tabindex="-1" data-settings-tab="integrations">Интеграции</button>
-        <button id="settings-tab-notifications" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-notifications" tabindex="-1" data-settings-tab="notifications">Уведомления</button>
       </div>
       <div class="settings-panels">
         <section id="settings-panel-general" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-general" tabindex="0" data-settings-panel="general">
+          <div class="settings-grid">
+            <article class="settings-card">
+              <div class="settings-card-head"><div><h2>Тема оформления</h2><p>Тёмная или светлая тема сайта.</p></div><span class="settings-status" id="settingsThemeState">Тёмная</span></div>
+              <div class="settings-card-body"><p class="settings-copy">Выбор сохраняется в этом браузере (localStorage) и применяется ко всему сайту.</p></div>
+              <div class="settings-card-foot"><span>Переключить тему:</span><button class="btn ghost settings-action" type="button" id="settingsThemeToggle">Сменить тему</button></div>
+            </article>
+            <article class="settings-card">
+              <div class="settings-card-head"><div><h2>Прицел</h2><p>Кастомный прицел клиента.</p></div><span class="settings-status" id="settingsCrosshairState">Не сохранён</span></div>
+              <div class="settings-card-body"><p class="settings-copy">Редактор «Прицел»: прицел сохраняется в аккаунте через Supabase (niksos_crosshair_save) и показывается в твоём профиле.</p></div>
+              <div class="settings-card-foot"><span>16×16 пикселей, пресеты и свой цвет.</span><a class="btn ghost settings-action" href="crosshair.html">Открыть редактор</a></div>
+            </article>
+          </div>
           <article class="settings-card">
-            <div class="settings-card-head"><div><h2>Регион</h2><p>Регион аккаунта и его настройки.</p></div><span class="settings-status is-muted">Недоступно</span></div>
-            <div class="settings-card-body"><p class="settings-copy">Серверный API кабинета не предоставляет регион и не поддерживает его сохранение. Здесь нет выбранного значения.</p></div>
-          </article>
-          <article class="settings-card">
-            <div class="settings-card-head"><div><h2>Приватность профиля</h2><p>Управление видимостью данных.</p></div><span class="settings-status is-muted">Недоступно</span></div>
-            <div class="settings-card-body"><p class="settings-copy">Настроек видимости и серверного сохранения приватности в текущем API нет. Значения из этой страницы не будут отправляться или храниться локально.</p></div>
+            <div class="settings-card-head"><div><h2>Публичный профиль</h2><p>Ссылка на страницу u.html с твоей статистикой.</p></div><span class="settings-status is-muted" id="settingsProfileState">Нужен вход</span></div>
+            <div class="settings-card-body"><p class="settings-copy" id="settingsProfileText">Войди в кабинет, и здесь появится ссылка на публичный профиль.</p></div>
+            <div class="settings-card-foot"><span>Открывается без входа.</span><a class="btn ghost settings-action" id="settingsProfileLink" href="u.html">Открыть профиль</a></div>
           </article>
         </section>
         <section id="settings-panel-security" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-security" tabindex="0" data-settings-panel="security" hidden>
           <article class="settings-card">
+            <div class="settings-card-head"><div><h2>Выход из аккаунта</h2><p>Завершает сессию в этом браузере.</p></div><span class="settings-status is-muted" id="settingsSessionState">Проверяем…</span></div>
+            <div class="settings-card-body"><p class="settings-copy">Вход выполняется по нику и паролю Niksos. Выход очищает sessionStorage и возвращает форму входа.</p></div>
+            <div class="settings-card-foot"><span>Пароль нигде не хранится.</span><button class="btn ghost settings-action" type="button" id="settingsLogout">Выйти из аккаунта</button></div>
+          </article>
+          <article class="settings-card">
             <div class="settings-card-head"><div><h2>Безопасность аккаунта</h2><p>Вход в кабинет использует систему авторизации Niksos по нику и паролю.</p></div></div>
             <div class="settings-card-body settings-list">
-              <div class="settings-item"><div><h3>Email</h3><p>Привязка и подтверждение адреса пока не подключены. Состояние email не показывается.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
-              <div class="settings-item"><div><h3>Смена пароля</h3><p>Для этого нет серверной операции; пароль или его хэш здесь не принимаются.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
-              <div class="settings-item"><div><h3>Двухфакторная защита</h3><p>Нет серверного подключения, проверки кодов и восстановления 2FA.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
-              <div class="settings-item"><div><h3>Сессии</h3><p>Сервер не предоставляет список сессий или отзыв отдельных устройств.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
-              <div class="settings-item"><div><h3>Удаление аккаунта</h3><p>В проекте описано только администраторское удаление. Самостоятельной серверной операции нет.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
+              <div class="settings-item"><div><h3>Смена пароля</h3><p>Серверной операции смены пароля нет — пароль или его хэш здесь не принимаются.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
+              <div class="settings-item"><div><h3>Двухфакторная защита</h3><p>Нет серверного подключения и проверки кодов 2FA.</p></div><span class="settings-status is-muted">Не поддерживается</span></div>
             </div>
           </article>
         </section>
@@ -207,12 +217,6 @@
               <div class="settings-card-foot"><span>Это статус заявки, не OAuth-подтверждение владения каналом.</span><a class="btn ghost settings-action" href="media.html#apply">Открыть медиа-программу</a></div>
             </article>
           </div>
-        </section>
-        <section id="settings-panel-notifications" class="settings-panel" role="tabpanel" aria-labelledby="settings-tab-notifications" tabindex="0" data-settings-panel="notifications" hidden>
-          <article class="settings-card">
-            <div class="settings-card-head"><div><h2>Уведомления</h2><p>Выбор событий и каналов доставки.</p></div><span class="settings-status is-muted">Недоступно</span></div>
-            <div class="settings-card-body"><p class="settings-copy">Для пользовательских предпочтений нет полей и API. Найденный черновик миграции относится к объявлениям лаунчера и не включает настройки уведомлений аккаунта.</p></div>
-          </article>
         </section>
       </div>
     </div>
@@ -252,22 +256,26 @@
 
     <!-- Статистика -->
     <div class="view" data-v="stats" hidden>
-      <div class="vhead"><h1>Статистика</h1><p>Твои часы, убийства и сессии в Niksos Client.</p></div>
+      <div class="vhead"><h1>Статистика</h1><p>Твои часы, PvP и PvE — данные профиля из Supabase.</p></div>
       <div class="stats" id="stStats">
         <div><span>Часы <i class="dot g"></i></span><b id="stHours">—</b><em>за всё время</em></div>
-        <div><span>Убийств <i class="dot o"></i></span><b id="stKills">—</b><em>игроков</em></div>
+        <div><span>Убийств <i class="dot o"></i></span><b id="stKills">—</b><em>в PvP</em></div>
+        <div><span>Смертей <i class="dot b"></i></span><b id="stDeaths">—</b><em>всего</em></div>
+      </div>
+      <div class="stats" id="stStats2">
+        <div><span>Блоков сломано <i class="dot g"></i></span><b id="stBlocks">—</b><em>в PvE</em></div>
         <div><span>Сессий <i class="dot b"></i></span><b id="stSessions">—</b><em>запусков клиента</em></div>
+        <div><span>K/D <i class="dot o"></i></span><b id="stKd">—</b><em>убийства / смерти</em></div>
       </div>
       <div class="grid2">
         <div class="card">
-          <h2>Игроки</h2>
-          <p class="desc">Топ игроков Niksos: часы в игре, убийства и сессии.</p>
-          <a class="btn primary" href="players.html" style="margin-top:12px">Открыть игроков</a>
-          <div class="small muted" style="margin-top:10px">Профиль любого игрока — по клику из списка.</div>
+          <h2>Серверы</h2>
+          <p class="desc">Любимый сервер: <b id="stFav">—</b></p>
+          <div id="stSrvs" class="small muted" style="margin-top:8px">Загрузка…</div>
+          <a class="btn primary" href="players.html" style="margin-top:14px">Открыть игроков</a>
         </div>
         <div class="card">
-          <h2>Достижения</h2>
-          <p class="desc">Получено: <b id="stAch">—</b> · любимый сервер: <b id="stFav">—</b></p>
+          <h2>Достижения <span id="stAch" style="font-weight:400;color:var(--muted)">—</span></h2>
           <div id="stAchList" class="small muted" style="margin-top:8px">Загрузка…</div>
           <a class="btn" id="stProfileLink" href="u.html" style="margin-top:14px">Открыть профиль</a>
         </div>
@@ -303,7 +311,7 @@
 <script src="assets/account.js?v=downloadfix-2"></script>
 <script src="assets/cabinet.js?v=1"></script>
 <script src="assets/events.js?v=1"></script>
-<script src="assets/account-settings.js?v=1"></script>
-<script src="assets/account-stats.js?v=1"></script>
+<script src="assets/account-settings.js?v=2"></script>
+<script src="assets/account-stats.js?v=2"></script>
 </body>
 </html>

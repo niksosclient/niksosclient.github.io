@@ -212,13 +212,59 @@ img{display:block;max-width:100%}
 <script>
 // ── Справочник достижений ──
 const ACH_META = {
-  true_adam:   { name: 'Тру Адам',      ico: '🌱', desc: 'Первый запуск клиента' },
-  afk_master:  { name: 'АФК-чел',       ico: '💤', desc: '100+ часов, меньше 50 убийств' },
-  veteran:     { name: 'Ветеран',        ico: '🛡️', desc: '500+ часов в клиенте' },
-  killer:      { name: 'Убийца',         ico: '⚔️', desc: '1000+ убийств' },
-  miner:       { name: 'Шахтёр',         ico: '⛏️', desc: '100 000+ сломанных блоков' },
-  regular:     { name: 'Постоянный',     ico: '🔥', desc: '30+ игровых сессий' },
-  funtime_fan: { name: 'FunTime-фанат',  ico: '🎪', desc: '200+ часов на FunTime' },
+  // ── PvP ──
+  first_blood: { name: 'Первая кровь',   ico: '🩸', cat: 'PvP', desc: '1+ убийство' },
+  pvp_10:      { name: 'Головорез',      ico: '🗡️', cat: 'PvP', desc: '10+ убийств' },
+  pvp_50:      { name: 'Боец',           ico: '⚔️', cat: 'PvP', desc: '50+ убийств' },
+  pvp_100:     { name: 'Дуэлянт',        ico: '🤺', cat: 'PvP', desc: '100+ убийств' },
+  pvp_250:     { name: 'Наёмник',        ico: '🏹', cat: 'PvP', desc: '250+ убийств' },
+  pvp_500:     { name: 'Гладиатор',      ico: '🛡️', cat: 'PvP', desc: '500+ убийств' },
+  killer:      { name: 'Убийца',         ico: '⚔️', cat: 'PvP', desc: '1000+ убийств' },
+  pvp_2500:    { name: 'Полководец',     ico: '👑', cat: 'PvP', desc: '2500+ убийств' },
+  pvp_5000:    { name: 'Легенда PvP',    ico: '💀', cat: 'PvP', desc: '5000+ убийств' },
+  pvp_10000:   { name: 'Истребитель',    ico: '☠️', cat: 'PvP', desc: '10000+ убийств' },
+  kd_1:        { name: 'В плюсе',        ico: '📈', cat: 'PvP', desc: 'K/D ≥ 1 при 50+ убийствах' },
+  kd_2:        { name: 'Хищник',         ico: '🐺', cat: 'PvP', desc: 'K/D ≥ 2 при 100+ убийствах' },
+  kd_3:        { name: 'Доминатор',      ico: '🦅', cat: 'PvP', desc: 'K/D ≥ 3 при 200+ убийствах' },
+  kd_5:        { name: 'Неудержимый',    ico: '🔥', cat: 'PvP', desc: 'K/D ≥ 5 при 500+ убийствах' },
+  // ── PvE ──
+  blocks_100:  { name: 'Камнелом',       ico: '🪨', cat: 'PvE', desc: '100+ блоков сломано' },
+  blocks_1k:   { name: 'Землекоп',       ico: '⛏️', cat: 'PvE', desc: '1 000+ блоков' },
+  blocks_10k:  { name: 'Шахтёр-стажёр',  ico: '⛏', cat: 'PvE', desc: '10 000+ блоков' },
+  blocks_50k:  { name: 'Рудокоп',        ico: '💎', cat: 'PvE', desc: '50 000+ блоков' },
+  miner:       { name: 'Шахтёр',         ico: '⛏️', cat: 'PvE', desc: '100 000+ сломанных блоков' },
+  blocks_500k: { name: 'Горный король',  ico: '⛰️', cat: 'PvE', desc: '500 000+ блоков' },
+  blocks_1m:   { name: 'Покоритель недр', ico: '🌋', cat: 'PvE', desc: '1 000 000+ блоков' },
+  blocks_5m:   { name: 'Властелин глубин', ico: '🕳️', cat: 'PvE', desc: '5 000 000+ блоков' },
+  death_10:    { name: 'Неуклюжий',      ico: '🤕', cat: 'PvE', desc: '10+ смертей' },
+  death_50:    { name: 'Частый гость',   ico: '⚰️', cat: 'PvE', desc: '50+ смертей' },
+  death_500:   { name: 'Вечный путник',  ico: '👻', cat: 'PvE', desc: '500+ смертей' },
+  death_1000:  { name: 'Тысяча жизней',  ico: '💫', cat: 'PvE', desc: '1000+ смертей' },
+  // ── Активность ──
+  true_adam:   { name: 'Тру Адам',       ico: '🌱', cat: 'Активность', desc: 'Первый запуск клиента' },
+  session_10:  { name: 'Заглянул',       ico: '👋', cat: 'Активность', desc: '10+ игровых сессий' },
+  regular:     { name: 'Постоянный',     ico: '🔥', cat: 'Активность', desc: '30+ игровых сессий' },
+  session_100: { name: 'Завсегдатай',    ico: '🏠', cat: 'Активность', desc: '100+ игровых сессий' },
+  session_500: { name: 'Долгожитель',    ico: '🕰️', cat: 'Активность', desc: '500+ игровых сессий' },
+  hours_1:     { name: 'Первый час',     ico: '⏱️', cat: 'Активность', desc: '1+ час в клиенте' },
+  hours_10:    { name: 'Втянулся',       ico: '🕙', cat: 'Активность', desc: '10+ часов в клиенте' },
+  hours_100:   { name: 'Опытный',        ico: '📚', cat: 'Активность', desc: '100+ часов в клиенте' },
+  veteran:     { name: 'Ветеран',        ico: '🛡️', cat: 'Активность', desc: '500+ часов в клиенте' },
+  hours_1000:  { name: 'Легенда времени', ico: '⏳', cat: 'Активность', desc: '1000+ часов в клиенте' },
+  hours_2500:  { name: 'Хранитель времени', ico: '🌌', cat: 'Активность', desc: '2500+ часов в клиенте' },
+  afk_master:  { name: 'АФК-чел',        ico: '💤', cat: 'Активность', desc: '100+ часов, меньше 50 убийств' },
+  // ── Серверы ──
+  funtime_50:  { name: 'FunTime-новичок', ico: '🎪', cat: 'Серверы', desc: '50+ часов на FunTime' },
+  funtime_fan: { name: 'FunTime-фанат',  ico: '🎪', cat: 'Серверы', desc: '200+ часов на FunTime' },
+  funtime_500: { name: 'FunTime-легенда', ico: '🎠', cat: 'Серверы', desc: '500+ часов на FunTime' },
+  holyworld_50:  { name: 'HolyWorld-новобранец', ico: '🧭', cat: 'Серверы', desc: '50+ часов на HolyWorld' },
+  holyworld_200: { name: 'Ветеран HolyWorld', ico: '🛡️', cat: 'Серверы', desc: '200+ часов на HolyWorld' },
+  reallyworld_50:  { name: 'ReallyWorld-житель', ico: '🌿', cat: 'Серверы', desc: '50+ часов на ReallyWorld' },
+  reallyworld_200: { name: 'Старожил ReallyWorld', ico: '🏡', cat: 'Серверы', desc: '200+ часов на ReallyWorld' },
+  other_50:    { name: 'Искатель приключений', ico: '🗺️', cat: 'Серверы', desc: '50+ часов на других серверах' },
+  other_200:   { name: 'Путешественник', ico: '🌍', cat: 'Серверы', desc: '200+ часов на других серверах' },
+  traveler:    { name: 'Полиглот серверов', ico: '🧳', cat: 'Серверы', desc: 'Поиграл на FunTime, HolyWorld и ReallyWorld' },
+  polyglot:    { name: 'Всеяден',        ico: '🏆', cat: 'Серверы', desc: 'По 50+ часов на FunTime, HolyWorld и ReallyWorld' },
 };
 
 // ── Парсинг ника из URL ──
@@ -330,24 +376,35 @@ async function loadProfile(nick) {
   // Achievements
   const ach = Array.isArray(data.achievements) ? data.achievements : [];
   const achGrid = document.getElementById('achGrid');
-  document.getElementById('achCount').textContent = `(${ach.length})`;
+  document.getElementById('achCount').textContent = `(${ach.length} / ${Object.keys(ACH_META).length})`;
 
   // Earned slugs
   const earned = new Set(ach.map(a => a.slug));
 
-  // All possible
+  // Группировка по категориям (PvP / PvE / Активность / Серверы)
+  const achGroups = {};
   Object.entries(ACH_META).forEach(([slug, meta]) => {
-    const got = earned.has(slug);
-    const a = ach.find(a=>a.slug===slug);
-    const el = document.createElement('div');
-    el.className = 'ach' + (got ? '' : ' locked');
-    el.innerHTML = `
-      <div class="ach-ico">${meta.ico}</div>
-      <div>
-        <div class="ach-name">${meta.name}</div>
-        <div class="ach-date">${got ? (a?.earned ? absDate(a.earned) : 'Получено') : meta.desc}</div>
-      </div>`;
-    achGrid.appendChild(el);
+    const cat = meta.cat || 'Другое';
+    (achGroups[cat] = achGroups[cat] || []).push([slug, meta]);
+  });
+  Object.entries(achGroups).forEach(([cat, items]) => {
+    const head = document.createElement('div');
+    head.style.cssText = 'grid-column:1/-1;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -2px';
+    head.textContent = `${cat} · ${items.filter(([s]) => earned.has(s)).length}/${items.length}`;
+    achGrid.appendChild(head);
+    items.forEach(([slug, meta]) => {
+      const got = earned.has(slug);
+      const a = ach.find(a=>a.slug===slug);
+      const el = document.createElement('div');
+      el.className = 'ach' + (got ? '' : ' locked');
+      el.innerHTML = `
+        <div class="ach-ico">${meta.ico}</div>
+        <div>
+          <div class="ach-name">${meta.name}</div>
+          <div class="ach-date">${got ? (a?.earned ? absDate(a.earned) : 'Получено') : meta.desc}</div>
+        </div>`;
+      achGrid.appendChild(el);
+    });
   });
 
   // Crosshair
